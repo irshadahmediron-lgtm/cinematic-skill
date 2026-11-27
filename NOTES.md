@@ -21,9 +21,11 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 - Remotion cannot download its own browser (`remotion.media` blocked). `remotion.config.ts` and `tools/stills.mjs` use the pre-installed
   `/opt/pw-browsers/chromium_headless_shell-1243/.../chrome-headless-shell` (override with `REMOTION_BROWSER=`).
   CLI equivalent: `--browser-executable=<that path>`.
-- Whisper model downloads come from `openaipublic.azureedge.net`. While that host is blocked, `word_times.py` falls back to
-  ffmpeg silencedetect LINE times (`"source": "silencedetect"` in words.json). Pass `--script` (one spoken line per row) so lines get text;
-  words inside a line are spread by length, so they are approximate. Allow the host to get real word times. Models cache in `models/` (git-ignored).
+- Whisper model downloads come from `openaipublic.azureedge.net`. It is allowed in the personal cloud environment
+  "cinematic-skill" (created 2026-11-27, with a setup script that installs ffmpeg, the Python packages and npm deps).
+  On an environment without it, `word_times.py` falls back to ffmpeg silencedetect LINE times (`"source": "silencedetect"`);
+  pass `--script` (one spoken line per row) so lines get text. Models cache in `models/` (git-ignored, ~480 MB for small).
+- Whisper splits "99%" into "99" and "%": look up `w:99`, not `w:99%`.
 - ffmpeg 6.1's `silenceremove` keeps ~0.46 s per pause, so `clean_voice` uses silencedetect + aselect instead to get exactly 0.15 s.
 - loudnorm two-pass linear mode overshoots true peak when big gain is needed; `finish` uses dynamic mode in that case.
 
