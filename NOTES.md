@@ -14,6 +14,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
    (-14 LUFS, true peak under -1.5, watermark at 30%; `POS=tl|tr|bl|br|center`)
 
 ### Assets
+- `src/components/fx.tsx`: Chip (pop/slam), Outlined text, Vignette, Grain (`public/grain.png`, tiled <Img>), SoftLight, `sec()`.
 - Fonts: `public/fonts/poppins-latin-{700,800}-normal.woff2`, loaded in `src/fonts.ts` (FontFace + delayRender). Import `FONT_FAMILY` from there.
 - SFX (`public/sfx`): whoosh, pop, ding, tick, click, thud, splash, sparkle, buzzer, slam. Music: `public/music/loop.wav` (8 s, seamless). Regenerate: `python3 tools/make_sfx.py`.
 
@@ -32,4 +33,12 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 ## Videos
 - `Test`: 5 s smoke test (gradient, STUDIO READY! pop-in, pop sfx). Output sent 2026-11-27.
 - `ChaiPaheli`: age riddle (idea only from an "older sibling half my age" reel). Gopal 10 / Chintu 5 then, Gopal 64 now -> **B) 59**.
-  Script in `src/videos/ChaiPaheli/script.md` (Hinglish, 10 lines, ~102 words). Status: waiting for voice in `voice/`; not built yet.
+  Script: `src/videos/ChaiPaheli/script.md`. Voice: `voice/chai_paheli.mp3` (ElevenLabs) -> `public/chai/voice.wav` (36.85 s)
+  -> `public/chai/words.json`. Whisper (Hindi mode) skipped 14.8-16.6 s and 33.3-36.9 s; those cues use silencedetect
+  segment edges, cross-checked with an English-mode pass. All cue times live in `src/videos/ChaiPaheli/timing.ts`.
+  Recording says "at mystery toons" (handle @mystery_toons_). Options on screen: A 32, B 59, C 69, D 54.
+  Build: `Person.tsx` (SVG rig, poses via usePose keys, `handPos` for props), `worlds.tsx` (Platform, Rooftop, Camera),
+  `ChaiPaheli.tsx` (10 scenes on the cuts, chips, tiles, follow tap, sfx, ducked music). 38.85 s, 1166 frames.
+  Status (2026-11-27): Stage 1 done, contact sheet + half-size draft sent. Waiting for fixes or "go to final".
+  Fixed in review: kettle no longer near the face on FAIL, FAIL stamp moved off the age boards, trap-scene tile row out of
+  the camera zoom (was clipped at the right edge), "shh" pose = hand under chin + finger over lips (arms can't reach the mouth).
