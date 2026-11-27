@@ -46,3 +46,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   Part 2 should reveal B) 59 (gap stays 5 years).
   Fixed in review: kettle no longer near the face on FAIL, FAIL stamp moved off the age boards, trap-scene tile row out of
   the camera zoom (was clipped at the right edge), "shh" pose = hand under chin + finger over lips (arms can't reach the mouth).
+- `BhainsBatwara`: buffalo split riddle, remake of the user's own reel (@mind_hex_real, user confirmed it is theirs, so
+  copying its 3D look is allowed for this one). Chhotu (younger) feeds, Bablu (elder) takes the milk, buffalo Lali.
+  Answer **A) chara band kar de**. Script in `src/videos/BhainsBatwara/script.md` (Hinglish, 10 lines, ~108 words).
+  Plan: real 3D with @remotion/three (no original asset files exist). Status: waiting for voice in `voice/`.
