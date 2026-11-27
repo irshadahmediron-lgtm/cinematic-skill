@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Final master for upload:
+#   - loudness -14 LUFS, true peak -1.5 dBTP (two-pass loudnorm)
+#   - watermark PNG overlaid at 30% opacity (top-left safe area by default)
+# Usage: tools/finish out/video.mp4 [out/video_final.mp4] [public/watermark.png]
+#   POS=tl|tr|bl|br|center  (default tl; avoids the bottom 300 px and right edge UI)
+set -euo pipefail
+
+in="${1:?usage: tools/finish <input.mp4> [output.mp4] [watermark.png]}"
+out="${2:-${in%.*}_final.mp4}"
+wm="${3:-public/watermark.png}"
+POS="${POS:-tl}"
+[ -f "$wm" ] || { echo "watermark $wm not found: run python3 tools/make_watermark.py @yourhandle"; exit 1; }
+
+case "$POS" in
+  tl) xy="x=60:y=140" ;;
+  tr) xy="x=W-w-140:y=140" ;;
+  bl) xy="x=60:y=H-h-340" ;;
+  br) xy="x=W-w-140:y=H-h-340" ;;
+  center) xy="x=(W-w)/2:y=(H-h)/2" ;;
+  *) echo "bad POS"; exit 1 ;;
+esac
+
+# pass 1: measure loudness
+stats=$(ffmpeg -hide_banner -nostats -i "$in" -af "loudnorm=I=-14:TP=-2.5:LRA=11:print_format=json" -vn -f null - 2>&1 \
+  | sed -n '/^{/,/^}/p')
+get() { echo "$stats" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
+
+# pass 2: loudness + watermark. Targets sit 1 dB under -1.5 dBTP to leave room for AAC overshoot.
+# Linear (clean, no limiting) only when the needed gain keeps peaks under the ceiling;
+# otherwise loudnorm's dynamic mode, which limits the peaks.
+lin=$(python3 -c "print('yes' if $(get input_tp) + (-14 - $(get input_i)) <= -2.5 else 'no')")
+if [ "$lin" = yes ]; then
+  af="loudnorm=I=-14:TP=-2.5:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true"
+else
+  af="loudnorm=I=-14:TP=-2.5:LRA=11"
+fi
+ffmpeg -hide_banner -loglevel error -y -i "$in" -i "$wm" \
+  -filter_complex "[1:v]format=rgba,colorchannelmixer=aa=0.30[wm];[0:v][wm]overlay=${xy}:format=auto,format=yuv420p[v]" \
+  -map "[v]" -map 0:a -af "$af" \
+  -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$out"
+
+echo "finish: $out (loudnorm $([ "$lin" = yes ] && echo linear || echo dynamic))"
+ffmpeg -hide_banner -nostats -i "$out" -af ebur128=peak=true -f null - 2>&1 | grep -E '^\s+(I|Peak):' | sed 's/^ */  /'

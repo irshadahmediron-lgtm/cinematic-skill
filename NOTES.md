@@ -1,0 +1,31 @@
+# NOTES
+
+## Studio setup (2026-11-27)
+Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/videos/<name>/` and are registered in `src/Root.tsx`.
+
+### Pipeline
+1. Voice arrives in `voice/` -> `tools/clean_voice voice/raw.m4a public/voice.wav`
+   (pauses > 0.3 s become 0.15 s, 1.1x speed with pitch kept, -16 LUFS)
+2. `python3 tools/word_times.py public/voice.wav [--language hi] [--script voice/script.txt]` -> `public/words.json`
+3. Build the video in `src/videos/<Name>/`, timing everything from `public/words.json`
+4. Contact sheet: `tools/stills <Name> 0 w:WORD w:WORD#2 12.5s ... --out out/<name>_sheet.png`
+5. Render: `npx remotion render <Name> out/<name>.mp4`
+6. Master: `python3 tools/make_watermark.py @handle` once, then `tools/finish out/<name>.mp4`
+   (-14 LUFS, true peak under -1.5, watermark at 30%; `POS=tl|tr|bl|br|center`)
+
+### Assets
+- Fonts: `public/fonts/poppins-latin-{700,800}-normal.woff2`, loaded in `src/fonts.ts` (FontFace + delayRender). Import `FONT_FAMILY` from there.
+- SFX (`public/sfx`): whoosh, pop, ding, tick, click, thud, splash, sparkle, buzzer, slam. Music: `public/music/loop.wav` (8 s, seamless). Regenerate: `python3 tools/make_sfx.py`.
+
+### Cloud quirks
+- Remotion cannot download its own browser (`remotion.media` blocked). `remotion.config.ts` and `tools/stills.mjs` use the pre-installed
+  `/opt/pw-browsers/chromium_headless_shell-1243/.../chrome-headless-shell` (override with `REMOTION_BROWSER=`).
+  CLI equivalent: `--browser-executable=<that path>`.
+- Whisper model downloads come from `openaipublic.azureedge.net`. While that host is blocked, `word_times.py` falls back to
+  ffmpeg silencedetect LINE times (`"source": "silencedetect"` in words.json). Pass `--script` (one spoken line per row) so lines get text;
+  words inside a line are spread by length, so they are approximate. Allow the host to get real word times. Models cache in `models/` (git-ignored).
+- ffmpeg 6.1's `silenceremove` keeps ~0.46 s per pause, so `clean_voice` uses silencedetect + aselect instead to get exactly 0.15 s.
+- loudnorm two-pass linear mode overshoots true peak when big gain is needed; `finish` uses dynamic mode in that case.
+
+## Videos
+- `Test`: 5 s smoke test (gradient, STUDIO READY! pop-in, pop sfx). Output sent 2026-11-27.

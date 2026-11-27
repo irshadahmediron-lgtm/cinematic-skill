@@ -3,3 +3,8 @@ node_modules/
 __pycache__/
 *.pyc
 shots/
+dist
+.env
+out/
+models/
+.cache/

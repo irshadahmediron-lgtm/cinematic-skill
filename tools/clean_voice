@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Clean a voice recording for reels.
+#   - every pause longer than 0.3 s is cut down to exactly 0.15 s
+#     (ffmpeg silencedetect finds the pauses, aselect removes the middle of each)
+#   - speed 1.1x, pitch kept (atempo)
+#   - loudness normalised to -16 LUFS (two-pass loudnorm, true peak -1.5)
+# Usage: tools/clean_voice voice/raw.m4a [public/voice.wav]
+#   SILENCE_DB=-35dB  threshold for "silence" (raise it for noisy rooms)
+#   SPEED=1.1         playback speed
+set -euo pipefail
+
+in="${1:?usage: tools/clean_voice <input> [output.wav]}"
+out="${2:-public/voice.wav}"
+THRESH="${SILENCE_DB:--40dB}"
+SPEED="${SPEED:-1.1}"
+MAXP=0.3   # pauses longer than this...
+KEEP=0.15  # ...become this long
+
+mkdir -p "$(dirname "$out")"
+
+# 1) find pauses longer than MAXP
+det=$(ffmpeg -hide_banner -nostats -i "$in" -af "silencedetect=noise=${THRESH}:d=${MAXP}" -f null - 2>&1 || true)
+dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$in")
+
+# 2) build an aselect expression that drops the middle of every pause
+expr=$(DET="$det" DUR="$dur" KEEP="$KEEP" python3 - <<'PY'
+import os, re
+det, dur, keep = os.environ["DET"], float(os.environ["DUR"]), float(os.environ["KEEP"])
+starts = [max(0.0, float(x)) for x in re.findall(r"silence_start: (-?[\d.]+)", det)]
+ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", det)]
+cuts = []
+for i, s in enumerate(starts):
+    e = ends[i] if i < len(ends) else dur          # trailing silence has no end line
+    a, b = s + keep / 2, e - keep / 2
+    if s <= 0.001: a = s                            # leading silence: keep KEEP before speech
+    if i >= len(ends): b = e                        # trailing silence: keep KEEP after speech
+    if s <= 0.001: b = e - keep
+    if i >= len(ends): a = s + keep
+    if b - a > 0.001:
+        cuts.append(f"between(t,{a:.4f},{b:.4f})")
+print("1" if not cuts else "not(" + "+".join(cuts) + ")")
+PY
+)
+pre="aselect='${expr}',asetpts=N/SR/TB,atempo=${SPEED}"
+
+# 3) loudnorm pass 1: measure
+stats=$(ffmpeg -hide_banner -nostats -i "$in" -af "${pre},loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json" -f null - 2>&1 \
+  | sed -n '/^{/,/^}/p')
+get() { echo "$stats" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
+
+# 4) pass 2: apply with measured values (linear mode keeps the voice natural)
+ffmpeg -hide_banner -loglevel error -y -i "$in" -af \
+  "${pre},loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true" \
+  -ar 48000 -ac 1 "$out"
+
+n=$(grep -o "between" <<<"$expr" | wc -l)
+d_out=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")
+printf 'clean_voice: %s (%.2fs) -> %s (%.2fs), %d pauses trimmed, speed %sx\n' "$in" "$dur" "$out" "$d_out" "$n" "$SPEED"
