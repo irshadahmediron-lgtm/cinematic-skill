@@ -71,3 +71,6 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   Status (2026-11-27): FINAL sent: `out/chai_jaadu_final.mp4` (not in git), 36.5 s, -14.2 LUFS, true peak -2.4.
   Watermark POS=br here (bl sat on Gopal's chin because he stands bottom-left). Caption + pinned comment in `post.md`.
   Part 2 reveals the secret. Post before 31 Dec 2026.
+- `FitratNahiBadalti`: moral reel in the painted AI-illustration look of a Socho Zara TV reel (idea only; not the user's
+  account). User wants the SAME painted look, so images come from the user's ChatGPT/Gemini (prompts in script.md),
+  saved to `refs/fitrat/01..14.png`; we animate them. Status: waiting for images + voice.
