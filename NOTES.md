@@ -59,3 +59,6 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   watermark POS=bl. Full-size 3D render took ~15 min. Caption + pinned comment in `post.md`. Part 2 reveals A) chara band.
   Ideas offered but not done (user chose "go to final"): warmer light + rim light, depth of field, fabric/fur textures,
   fingers, mouth movement, charpai/matka, distant fields.
+- `ChaiJaadu`: battery + age maths trick (idea from a Mystiqo reel's audio; not the user's account, so idea only).
+  Our steps x5, +7, x20, +1886/+1885, minus birth year (= 100b + age). VALID ONLY IN 2026 (2027: 1887/1886).
+  2D, same Gopal chacha + platform as ChaiPaheli. Script in `src/videos/ChaiJaadu/script.md`. Status: waiting for voice.
