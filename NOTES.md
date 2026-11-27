@@ -28,6 +28,8 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   pass `--script` (one spoken line per row) so lines get text. Models cache in `models/` (git-ignored, ~480 MB for small).
 - Whisper splits "99%" into "99" and "%": look up `w:99`, not `w:99%`.
 - ffmpeg 6.1's `silenceremove` keeps ~0.46 s per pause, so `clean_voice` uses silencedetect + aselect instead to get exactly 0.15 s.
+- `tools/finish` in dynamic mode lands about 0.4 LU under target (-14.4 for -14); fine for upload.
+- Watermark: use `POS=bl` for reels, since top-left collides with the top chips.
 - loudnorm two-pass linear mode overshoots true peak when big gain is needed; `finish` uses dynamic mode in that case.
 
 ## Videos
@@ -39,6 +41,8 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   Recording says "at mystery toons" (handle @mystery_toons_). Options on screen: A 32, B 59, C 69, D 54.
   Build: `Person.tsx` (SVG rig, poses via usePose keys, `handPos` for props), `worlds.tsx` (Platform, Rooftop, Camera),
   `ChaiPaheli.tsx` (10 scenes on the cuts, chips, tiles, follow tap, sfx, ducked music). 38.85 s, 1166 frames.
-  Status (2026-11-27): Stage 1 done, contact sheet + half-size draft sent. Waiting for fixes or "go to final".
+  Status (2026-11-27): FINAL sent: `out/chai_paheli_final.mp4` (not in git), 38.9 s, -14.4 LUFS, true peak -2.2.
+  Watermark @mystery_toons_ (size 46) at POS=bl: top-left touched the top chips. Caption + pinned comment in `post.md`.
+  Part 2 should reveal B) 59 (gap stays 5 years).
   Fixed in review: kettle no longer near the face on FAIL, FAIL stamp moved off the age boards, trap-scene tile row out of
   the camera zoom (was clipped at the right edge), "shh" pose = hand under chin + finger over lips (arms can't reach the mouth).
