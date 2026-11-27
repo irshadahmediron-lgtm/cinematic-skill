@@ -16,7 +16,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 ### Assets
 - `src/components/fx.tsx`: Chip (pop/slam), Outlined text, Vignette, Grain (`public/grain.png`, tiled <Img>), SoftLight, `sec()`.
 - Fonts: `public/fonts/poppins-latin-{700,800}-normal.woff2`, loaded in `src/fonts.ts` (FontFace + delayRender). Import `FONT_FAMILY` from there.
-- SFX (`public/sfx`): whoosh, pop, ding, tick, click, thud, splash, sparkle, buzzer, slam. Music: `public/music/loop.wav` (8 s, seamless). Regenerate: `python3 tools/make_sfx.py`.
+- SFX (`public/sfx`): whoosh, pop, ding, tick, click, thud, splash, sparkle, buzzer, slam, moo. Music: `public/music/loop.wav` (8 s, seamless). Regenerate: `python3 tools/make_sfx.py`.
 
 ### Cloud quirks
 - Remotion cannot download its own browser (`remotion.media` blocked). `remotion.config.ts` and `tools/stills.mjs` use the pre-installed
@@ -48,5 +48,11 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   the camera zoom (was clipped at the right edge), "shh" pose = hand under chin + finger over lips (arms can't reach the mouth).
 - `BhainsBatwara`: buffalo split riddle, remake of the user's own reel (@mind_hex_real, user confirmed it is theirs, so
   copying its 3D look is allowed for this one). Chhotu (younger) feeds, Bablu (elder) takes the milk, buffalo Lali.
-  Answer **A) chara band kar de**. Script in `src/videos/BhainsBatwara/script.md` (Hinglish, 10 lines, ~108 words).
-  Plan: real 3D with @remotion/three (no original asset files exist). Status: waiting for voice in `voice/`.
+  Answer **A) chara band kar de**. Script: `src/videos/BhainsBatwara/script.md`.
+  Voice: `voice/bhains_batwara.mp3` (ElevenLabs "Lauren", s50 sim75) -> `public/bhains/voice.wav` (36.93 s).
+  Times in `src/videos/BhainsBatwara/timing.ts`; options section re-transcribed separately (full Hindi pass skipped "D").
+  Real 3D: @remotion/three + three + @react-three/fiber. `three/parts.tsx` (primitives, eyes, canvas textures),
+  `three/actors.tsx` (Buffalo with half glows, Person3D with wave/nod/turn, Hen, Chick, Courtyard),
+  `BhainsBatwara.tsx` (one 3D world, camera shots per scene with hard cuts, 2D chips/tiles/follow overlay).
+  WebGL needs `gl: angle` (set in remotion.config.ts and tools/stills.mjs). Half-size draft renders in ~7 min.
+  Status (2026-11-27): Stage 1 done, contact sheet + draft sent. Waiting for fixes or "go to final".

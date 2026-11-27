@@ -4,12 +4,14 @@ import { Box, Capsule, Cyl, Eye, Sphere, Tube, blinkAt, drawDadaji, drawGround, 
 type V3 = [number, number, number];
 
 /* ---------------- Lali the buffalo (faces -x) ---------------- */
-export const Buffalo: React.FC<{ frame: number; p?: V3; ry?: number; splitGlow?: number; chewing?: boolean }> = ({
+export const Buffalo: React.FC<{ frame: number; p?: V3; ry?: number; splitGlow?: number; chewing?: boolean; front?: number; back?: number }> = ({
   frame,
   p = [0, 0, 0],
   ry = 0,
   splitGlow = 0,
   chewing = true,
+  front = 0,
+  back = 0,
 }) => {
   const BODY = "#4a5570";
   const DARK = "#394259";
@@ -64,6 +66,19 @@ export const Buffalo: React.FC<{ frame: number; p?: V3; ry?: number; splitGlow?:
         <Tube pts={[[0, 0, 0], [0.12, -0.25, 0], [0.12, -0.6, 0], [0.08, -0.85, 0]]} r={0.035} c={DARK} />
         <Sphere p={[0.08, -0.92, 0]} r={0.08} c="#15171c" s={[0.8, 1.4, 0.8]} />
       </group>
+      {/* half highlights: front = Chhotu (blue), back = Bablu (yellow) */}
+      {front > 0.01 && (
+        <mesh position={[-0.6, 1.05, 0]} scale={[0.8, 0.8, 0.72]}>
+          <sphereGeometry args={[1, 48, 32]} />
+          <meshStandardMaterial color="#5DADE2" emissive="#5DADE2" emissiveIntensity={0.7 * front} transparent opacity={0.33 * front} depthWrite={false} />
+        </mesh>
+      )}
+      {back > 0.01 && (
+        <mesh position={[0.75, 1.05, 0]} scale={[0.68, 0.8, 0.72]}>
+          <sphereGeometry args={[1, 48, 32]} />
+          <meshStandardMaterial color="#F4D03F" emissive="#F4D03F" emissiveIntensity={0.7 * back} transparent opacity={0.33 * back} depthWrite={false} />
+        </mesh>
+      )}
       {splitGlow > 0 &&
         Array.from({ length: 24 }).map((_, i) => {
           const a = (i / 24) * Math.PI * 2;
@@ -94,7 +109,12 @@ export const Person3D: React.FC<{
   smile?: number;
   look?: [number, number];
   seed?: number;
-}> = ({ who, frame, p = [0, 0, 0], ry = 0, armL = 0.2, armR = 0.2, holdL = null, holdR = null, smile = 1, look = [0, 0], seed = 0 }) => {
+  sideL?: number; // raise arm sideways (radians), e.g. waving
+  sideR?: number;
+  nod?: number; // head pitch (radians, + = down)
+  turn?: number; // head yaw
+  mouthO?: boolean;
+}> = ({ who, frame, p = [0, 0, 0], ry = 0, armL = 0.2, armR = 0.2, holdL = null, holdR = null, smile = 1, look = [0, 0], seed = 0, sideL = 0, sideR = 0, nod = 0, turn = 0, mouthO = false }) => {
   const b = who === "bablu";
   const SKIN = b ? "#c98d5e" : "#e3ad80";
   const KURTA = b ? "#e9b730" : "#a9c9ec";
@@ -105,8 +125,8 @@ export const Person3D: React.FC<{
   const blink = blinkAt(frame, seed);
   const belly = b ? 1.22 : 1;
   const U = 0.2; // extra height: longer legs and kurta
-  const arm = (side: 1 | -1, raise: number, hold: Hold) => (
-    <group position={[0.3 * belly * side, 1.14 + U, 0]} rotation={[-raise, 0, side * 0.12]}>
+  const arm = (side: 1 | -1, raise: number, hold: Hold, sideRaise: number) => (
+    <group position={[0.3 * belly * side, 1.14 + U, 0]} rotation={[-raise, 0, side * (0.12 + sideRaise)]}>
       <Capsule p={[0, -0.25, 0]} r={0.075} len={0.38} c={KURTA} />
       <Sphere p={[0, -0.52, 0]} r={0.085} c={SKIN} />
       {hold === "chara" && (
@@ -151,8 +171,8 @@ export const Person3D: React.FC<{
           <Sphere key={i} p={[0, 1.2 + U - i * 0.1, 0.26 * belly * (b ? 1.1 : 0.85) - 0.01]} r={0.018} c="#8a5a2b" />
         ))}
       </group>
-      {arm(-1, armL, holdL)}
-      {arm(1, armR, holdR)}
+      {arm(-1, armL, holdL, sideL)}
+      {arm(1, armR, holdR, sideR)}
       {!b && (
         <group>
           <mesh position={[0, 1.26 + U, 0]} rotation={[Math.PI / 2 - 0.15, 0, 0]}>
@@ -165,7 +185,7 @@ export const Person3D: React.FC<{
           ))}
         </group>
       )}
-      <group position={[0, 1.6 + U, 0]} rotation={[Math.sin(frame / 17 + seed) * 0.04, 0, 0]}>
+      <group position={[0, 1.6 + U, 0]} rotation={[Math.sin(frame / 17 + seed) * 0.04 + nod, turn, 0]}>
         <Sphere r={0.32} c={SKIN} s={[1, 1.05, 0.98]} />
         <Sphere p={[0.31, -0.02, 0]} r={0.07} c={SKIN} s={[0.6, 1, 1]} />
         <Sphere p={[-0.31, -0.02, 0]} r={0.07} c={SKIN} s={[0.6, 1, 1]} />
@@ -195,10 +215,14 @@ export const Person3D: React.FC<{
         <Capsule p={[-0.11, 0.15, 0.29]} r={0.017} len={0.07} c="#2a1a10" rot={[0, 0, Math.PI / 2 + (b ? -0.25 : 0.1)]} />
         <Capsule p={[0.11, 0.15, 0.29]} r={0.017} len={0.07} c="#2a1a10" rot={[0, 0, Math.PI / 2 + (b ? 0.25 : -0.1)]} />
         <Sphere p={[0, -0.04, 0.32]} r={0.05} c={SKIN} s={[0.9, 0.8, 1]} />
-        <mesh position={[0, -0.12, 0.29]} rotation={[0.25, 0, Math.PI]}>
-          <torusGeometry args={[0.07, 0.016, 8, 24, Math.PI * (0.5 + 0.5 * smile)]} />
-          <meshStandardMaterial color="#5a1a1a" />
-        </mesh>
+        {mouthO ? (
+          <Sphere p={[0, -0.14, 0.28]} r={0.05} c="#5a1a1a" s={[0.8, 1, 0.5]} />
+        ) : (
+          <mesh position={[0, -0.12, 0.29]} rotation={[0.25, 0, Math.PI]}>
+            <torusGeometry args={[0.07, 0.016, 8, 24, Math.PI * (0.5 + 0.5 * smile)]} />
+            <meshStandardMaterial color="#5a1a1a" />
+          </mesh>
+        )}
         {b && (
           <>
             <Tube pts={[[0, -0.08, 0.31], [-0.08, -0.07, 0.3], [-0.15, -0.04, 0.27], [-0.19, 0.0, 0.22]]} r={0.025} c="#22160e" />

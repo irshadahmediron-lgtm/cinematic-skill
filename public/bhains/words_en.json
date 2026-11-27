@@ -1,0 +1,634 @@
+{
+ "source": "whisper",
+ "audio": "public/bhains/voice.wav",
+ "duration": 36.932,
+ "words": [
+  {
+   "word": "A",
+   "start": 0.0,
+   "end": 0.26,
+   "line": 0
+  },
+  {
+   "word": "buffalo,",
+   "start": 0.26,
+   "end": 0.68,
+   "line": 0
+  },
+  {
+   "word": "two",
+   "start": 1.06,
+   "end": 1.4,
+   "line": 0
+  },
+  {
+   "word": "brothers,",
+   "start": 1.4,
+   "end": 1.78,
+   "line": 0
+  },
+  {
+   "word": "and",
+   "start": 2.18,
+   "end": 2.24,
+   "line": 0
+  },
+  {
+   "word": "a",
+   "start": 2.24,
+   "end": 2.5,
+   "line": 0
+  },
+  {
+   "word": "mess",
+   "start": 2.5,
+   "end": 2.92,
+   "line": 0
+  },
+  {
+   "word": "that",
+   "start": 2.92,
+   "end": 3.5,
+   "line": 0
+  },
+  {
+   "word": "makes",
+   "start": 3.5,
+   "end": 3.64,
+   "line": 0
+  },
+  {
+   "word": "me",
+   "start": 3.64,
+   "end": 3.88,
+   "line": 0
+  },
+  {
+   "word": "crazy.",
+   "start": 3.88,
+   "end": 3.98,
+   "line": 0
+  },
+  {
+   "word": "Dadaji",
+   "start": 4.66,
+   "end": 5.12,
+   "line": 1
+  },
+  {
+   "word": "gave",
+   "start": 5.12,
+   "end": 5.3,
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 5.3,
+   "end": 5.48,
+   "line": 1
+  },
+  {
+   "word": "buffalo",
+   "start": 5.48,
+   "end": 5.48,
+   "line": 1
+  },
+  {
+   "word": "to",
+   "start": 5.48,
+   "end": 5.48,
+   "line": 1
+  },
+  {
+   "word": "Chotu",
+   "start": 5.48,
+   "end": 5.7,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 5.7,
+   "end": 5.88,
+   "line": 1
+  },
+  {
+   "word": "Bablu.",
+   "start": 5.88,
+   "end": 6.24,
+   "line": 1
+  },
+  {
+   "word": "Bablu",
+   "start": 7.94,
+   "end": 8.46,
+   "line": 2
+  },
+  {
+   "word": "said,",
+   "start": 8.46,
+   "end": 8.58,
+   "line": 2
+  },
+  {
+   "word": "I'll",
+   "start": 8.78,
+   "end": 9.26,
+   "line": 3
+  },
+  {
+   "word": "take",
+   "start": 9.26,
+   "end": 9.26,
+   "line": 3
+  },
+  {
+   "word": "the",
+   "start": 9.26,
+   "end": 9.26,
+   "line": 3
+  },
+  {
+   "word": "next",
+   "start": 9.26,
+   "end": 9.36,
+   "line": 3
+  },
+  {
+   "word": "part",
+   "start": 9.36,
+   "end": 9.74,
+   "line": 3
+  },
+  {
+   "word": "of",
+   "start": 9.74,
+   "end": 9.78,
+   "line": 3
+  },
+  {
+   "word": "you.",
+   "start": 9.78,
+   "end": 10.12,
+   "line": 3
+  },
+  {
+   "word": "Chotu",
+   "start": 11.84,
+   "end": 12.36,
+   "line": 4
+  },
+  {
+   "word": "agreed.",
+   "start": 12.36,
+   "end": 12.5,
+   "line": 4
+  },
+  {
+   "word": "Now",
+   "start": 13.2,
+   "end": 13.4,
+   "line": 5
+  },
+  {
+   "word": "Chotu's",
+   "start": 13.4,
+   "end": 14.2,
+   "line": 5
+  },
+  {
+   "word": "face",
+   "start": 14.2,
+   "end": 14.2,
+   "line": 5
+  },
+  {
+   "word": "is",
+   "start": 14.2,
+   "end": 14.4,
+   "line": 5
+  },
+  {
+   "word": "chara",
+   "start": 14.4,
+   "end": 14.9,
+   "line": 5
+  },
+  {
+   "word": "chotu.",
+   "start": 14.9,
+   "end": 15.32,
+   "line": 5
+  },
+  {
+   "word": "And",
+   "start": 15.54,
+   "end": 16.02,
+   "line": 6
+  },
+  {
+   "word": "Bablu",
+   "start": 16.02,
+   "end": 16.38,
+   "line": 6
+  },
+  {
+   "word": "takes",
+   "start": 16.38,
+   "end": 16.38,
+   "line": 6
+  },
+  {
+   "word": "all",
+   "start": 16.38,
+   "end": 16.38,
+   "line": 6
+  },
+  {
+   "word": "the",
+   "start": 16.38,
+   "end": 16.56,
+   "line": 6
+  },
+  {
+   "word": "milk.",
+   "start": 16.56,
+   "end": 16.74,
+   "line": 6
+  },
+  {
+   "word": "But",
+   "start": 17.7,
+   "end": 17.88,
+   "line": 7
+  },
+  {
+   "word": "Chotu",
+   "start": 17.88,
+   "end": 18.34,
+   "line": 7
+  },
+  {
+   "word": "has",
+   "start": 18.34,
+   "end": 18.56,
+   "line": 7
+  },
+  {
+   "word": "promised.",
+   "start": 18.56,
+   "end": 18.6,
+   "line": 7
+  },
+  {
+   "word": "No",
+   "start": 19.46,
+   "end": 19.64,
+   "line": 8
+  },
+  {
+   "word": "fight,",
+   "start": 19.64,
+   "end": 19.96,
+   "line": 8
+  },
+  {
+   "word": "no",
+   "start": 20.24,
+   "end": 20.42,
+   "line": 8
+  },
+  {
+   "word": "silence.",
+   "start": 20.42,
+   "end": 20.62,
+   "line": 8
+  },
+  {
+   "word": "So",
+   "start": 20.96,
+   "end": 21.08,
+   "line": 9
+  },
+  {
+   "word": "what",
+   "start": 21.08,
+   "end": 21.34,
+   "line": 9
+  },
+  {
+   "word": "should",
+   "start": 21.34,
+   "end": 21.34,
+   "line": 9
+  },
+  {
+   "word": "we",
+   "start": 21.34,
+   "end": 21.58,
+   "line": 9
+  },
+  {
+   "word": "do",
+   "start": 21.58,
+   "end": 21.58,
+   "line": 9
+  },
+  {
+   "word": "with",
+   "start": 21.58,
+   "end": 21.58,
+   "line": 9
+  },
+  {
+   "word": "our",
+   "start": 21.58,
+   "end": 21.8,
+   "line": 9
+  },
+  {
+   "word": "share?",
+   "start": 21.8,
+   "end": 22.06,
+   "line": 9
+  },
+  {
+   "word": "A.",
+   "start": 23.26,
+   "end": 23.5,
+   "line": 10
+  },
+  {
+   "word": "Stop",
+   "start": 23.76,
+   "end": 23.76,
+   "line": 10
+  },
+  {
+   "word": "chara.",
+   "start": 23.76,
+   "end": 23.98,
+   "line": 10
+  },
+  {
+   "word": "B.",
+   "start": 24.6,
+   "end": 24.86,
+   "line": 11
+  },
+  {
+   "word": "Call",
+   "start": 25.04,
+   "end": 25.04,
+   "line": 11
+  },
+  {
+   "word": "Panchayat.",
+   "start": 25.04,
+   "end": 25.52,
+   "line": 11
+  },
+  {
+   "word": "C.",
+   "start": 25.98,
+   "end": 26.28,
+   "line": 12
+  },
+  {
+   "word": "Sell",
+   "start": 26.66,
+   "end": 26.66,
+   "line": 12
+  },
+  {
+   "word": "buffaloes.",
+   "start": 26.66,
+   "end": 27.26,
+   "line": 12
+  },
+  {
+   "word": "D.",
+   "start": 27.56,
+   "end": 27.78,
+   "line": 13
+  },
+  {
+   "word": "Catch",
+   "start": 28.04,
+   "end": 28.04,
+   "line": 13
+  },
+  {
+   "word": "a",
+   "start": 28.04,
+   "end": 28.12,
+   "line": 13
+  },
+  {
+   "word": "pig.",
+   "start": 28.12,
+   "end": 28.14,
+   "line": 13
+  },
+  {
+   "word": "Write",
+   "start": 28.54,
+   "end": 28.86,
+   "line": 14
+  },
+  {
+   "word": "your",
+   "start": 28.86,
+   "end": 28.94,
+   "line": 14
+  },
+  {
+   "word": "answer",
+   "start": 28.94,
+   "end": 29.3,
+   "line": 14
+  },
+  {
+   "word": "in",
+   "start": 29.3,
+   "end": 29.7,
+   "line": 14
+  },
+  {
+   "word": "the",
+   "start": 29.7,
+   "end": 29.7,
+   "line": 14
+  },
+  {
+   "word": "comments.",
+   "start": 29.7,
+   "end": 31.24,
+   "line": 14
+  },
+  {
+   "word": "Answer",
+   "start": 31.86,
+   "end": 32.28,
+   "line": 15
+  },
+  {
+   "word": "in",
+   "start": 32.28,
+   "end": 32.7,
+   "line": 15
+  },
+  {
+   "word": "the",
+   "start": 32.7,
+   "end": 32.8,
+   "line": 15
+  },
+  {
+   "word": "next",
+   "start": 32.8,
+   "end": 32.94,
+   "line": 15
+  },
+  {
+   "word": "reel.",
+   "start": 32.94,
+   "end": 33.24,
+   "line": 15
+  },
+  {
+   "word": "For",
+   "start": 33.56,
+   "end": 33.58,
+   "line": 16
+  },
+  {
+   "word": "more",
+   "start": 33.58,
+   "end": 33.88,
+   "line": 16
+  },
+  {
+   "word": "such",
+   "start": 33.88,
+   "end": 33.88,
+   "line": 16
+  },
+  {
+   "word": "stories,",
+   "start": 33.88,
+   "end": 34.42,
+   "line": 16
+  },
+  {
+   "word": "follow",
+   "start": 34.94,
+   "end": 35.24,
+   "line": 16
+  },
+  {
+   "word": "us",
+   "start": 35.24,
+   "end": 35.54,
+   "line": 16
+  },
+  {
+   "word": "at",
+   "start": 35.54,
+   "end": 35.84,
+   "line": 16
+  },
+  {
+   "word": "MysteryTunes.",
+   "start": 35.84,
+   "end": 36.64,
+   "line": 16
+  }
+ ],
+ "lines": [
+  {
+   "text": "A buffalo, two brothers, and a mess that makes me crazy.",
+   "start": 0.0,
+   "end": 3.98
+  },
+  {
+   "text": "Dadaji gave a buffalo to Chotu and Bablu.",
+   "start": 4.66,
+   "end": 6.24
+  },
+  {
+   "text": "Bablu said,",
+   "start": 7.94,
+   "end": 8.58
+  },
+  {
+   "text": "I'll take the next part of you.",
+   "start": 8.78,
+   "end": 10.12
+  },
+  {
+   "text": "Chotu agreed.",
+   "start": 11.84,
+   "end": 12.5
+  },
+  {
+   "text": "Now Chotu's face is chara chotu.",
+   "start": 13.2,
+   "end": 15.32
+  },
+  {
+   "text": "And Bablu takes all the milk.",
+   "start": 15.54,
+   "end": 16.74
+  },
+  {
+   "text": "But Chotu has promised.",
+   "start": 17.7,
+   "end": 18.6
+  },
+  {
+   "text": "No fight, no silence.",
+   "start": 19.46,
+   "end": 20.62
+  },
+  {
+   "text": "So what should we do with our share?",
+   "start": 20.96,
+   "end": 22.06
+  },
+  {
+   "text": "A. Stop chara.",
+   "start": 23.26,
+   "end": 23.98
+  },
+  {
+   "text": "B. Call Panchayat.",
+   "start": 24.6,
+   "end": 25.52
+  },
+  {
+   "text": "C. Sell buffaloes.",
+   "start": 25.98,
+   "end": 27.26
+  },
+  {
+   "text": "D. Catch a pig.",
+   "start": 27.56,
+   "end": 28.14
+  },
+  {
+   "text": "Write your answer in the comments.",
+   "start": 28.74,
+   "end": 31.24
+  },
+  {
+   "text": "Answer in the next reel.",
+   "start": 31.86,
+   "end": 33.24
+  },
+  {
+   "text": "For more such stories, follow us at MysteryTunes.",
+   "start": 33.56,
+   "end": 36.64
+  }
+ ]
+}

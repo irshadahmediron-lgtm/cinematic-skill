@@ -179,6 +179,20 @@ def add_wrap(x, start, sig, gain):
     np.add.at(x, idx, sig * gain)
 
 
+def moo():
+    """Soft cartoon buffalo moo: low buzzy voice with a falling pitch and a mouth-opening filter."""
+    dur = 1.3
+    n = int(SR * dur)
+    tt = t(dur)
+    f = 125 - 35 * (tt / dur) + 3 * np.sin(2 * np.pi * 5 * tt)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * ph) / k for k in range(1, 14))
+    cut = 300 + 900 * np.sin(np.pi * np.clip(tt / dur * 1.2, 0, 1))
+    x = lowpass(x, cut)
+    e = np.minimum(1, tt / 0.12) * np.minimum(1, (dur - tt) / 0.35)
+    return x * e
+
+
 def music_loop():
     """Soft 8 s loop: 2 bars at 120 bpm, Am-F-C-G pads + soft pluck + light hat."""
     dur = 8.0
@@ -221,7 +235,7 @@ if __name__ == "__main__":
     for name, fn, width in [
         ("whoosh", whoosh, 3), ("pop", pop, 0), ("ding", ding, 1), ("tick", tick, 0),
         ("click", click, 0), ("thud", thud, 0), ("splash", splash, 3), ("sparkle", sparkle, 3),
-        ("buzzer", buzzer, 0), ("slam", slam, 1),
+        ("buzzer", buzzer, 0), ("slam", slam, 1), ("moo", moo, 0),
     ]:
         save(SFX / f"{name}.wav", fn(), width)
     save(MUSIC / "loop.wav", music_loop(), 2, peak=0.5)

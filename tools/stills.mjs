@@ -64,7 +64,8 @@ const wordTime = (spec) => {
 
 console.log("Bundling...");
 const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src/index.ts") });
-const composition = await selectComposition({ serveUrl, id: compId, browserExecutable });
+const chromiumOptions = { gl: process.env.REMOTION_GL ?? "angle" }; // WebGL for 3D (Three.js) videos
+const composition = await selectComposition({ serveUrl, id: compId, browserExecutable, chromiumOptions });
 const { fps, durationInFrames } = composition;
 
 const toFrame = (spec) => {
@@ -81,7 +82,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stills-"));
 try {
   for (const [i, { spec, frame }] of frames.entries()) {
     const file = path.join(tmp, `s_${String(i).padStart(3, "0")}.png`);
-    await renderStill({ composition, serveUrl, output: file, frame, browserExecutable, imageFormat: "png" });
+    await renderStill({ composition, serveUrl, output: file, frame, browserExecutable, chromiumOptions, imageFormat: "png" });
     // label each tile with frame, time and the spec used
     const label = `${spec.replace(/[:']/g, " ")}  f${frame}  ${(frame / fps).toFixed(2)}s`;
     execFileSync("ffmpeg", [
