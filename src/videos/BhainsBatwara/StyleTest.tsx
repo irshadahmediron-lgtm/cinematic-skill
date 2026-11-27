@@ -41,8 +41,8 @@ export const BhainsStyleTest: React.FC = () => {
         />
         <ambientLight intensity={0.25} />
         <Courtyard frame={frame} />
-        <Buffalo frame={frame} p={[0.15, 0, 0.3]} splitGlow={1} />
-        <Person3D who="chhotu" frame={frame} p={[-1.45, 0, 1.4]} ry={0.5} armL={0.9} armR={1.0} holdR="chara" look={[0.4, 0]} seed={1} />
+        <Buffalo frame={frame} p={[0.4, 0, -0.1]} ry={0.42} splitGlow={1} />
+        <Person3D who="chhotu" frame={frame} p={[-1.65, 0, 0.2]} ry={0.55} armL={0.9} armR={1.0} holdR="chara" look={[0.4, 0]} seed={1} />
         <Person3D who="bablu" frame={frame} p={[1.5, 0, 1.4]} ry={-0.5} armL={0.15} holdL="bucket" armR={0.1} look={[-0.4, 0]} seed={2} />
       </ThreeCanvas>
       <Vignette strength={0.35} />
