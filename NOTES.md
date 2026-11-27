@@ -55,4 +55,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   `three/actors.tsx` (Buffalo with half glows, Person3D with wave/nod/turn, Hen, Chick, Courtyard),
   `BhainsBatwara.tsx` (one 3D world, camera shots per scene with hard cuts, 2D chips/tiles/follow overlay).
   WebGL needs `gl: angle` (set in remotion.config.ts and tools/stills.mjs). Half-size draft renders in ~7 min.
-  Status (2026-11-27): Stage 1 done, contact sheet + draft sent. Waiting for fixes or "go to final".
+  Status (2026-11-27): FINAL sent: `out/bhains_batwara_final.mp4` (not in git), 38.9 s, -14.1 LUFS, true peak -1.6,
+  watermark POS=bl. Full-size 3D render took ~15 min. Caption + pinned comment in `post.md`. Part 2 reveals A) chara band.
+  Ideas offered but not done (user chose "go to final"): warmer light + rim light, depth of field, fabric/fur textures,
+  fingers, mouth movement, charpai/matka, distant fields.
