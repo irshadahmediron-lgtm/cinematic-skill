@@ -55,7 +55,7 @@ const AgeBoards: React.FC<{ gopal: string; chintu: string; chintuAt?: number; gl
   );
 };
 
-const Dust: React.FC<{ at: number; x: number; y: number; color?: string; n?: number; spread?: number }> = ({
+export const Dust: React.FC<{ at: number; x: number; y: number; color?: string; n?: number; spread?: number }> = ({
   at,
   x,
   y,
@@ -79,7 +79,7 @@ const Dust: React.FC<{ at: number; x: number; y: number; color?: string; n?: num
   );
 };
 
-const Sparkles: React.FC<{ at: number; x: number; y: number; n?: number }> = ({ at, x, y, n = 8 }) => {
+export const Sparkles: React.FC<{ at: number; x: number; y: number; n?: number }> = ({ at, x, y, n = 8 }) => {
   const frame = useCurrentFrame();
   const d = frame - at;
   if (d < 0 || d > 24) return null;
@@ -105,7 +105,7 @@ const Sparkles: React.FC<{ at: number; x: number; y: number; n?: number }> = ({ 
   );
 };
 
-const Steam: React.FC<{ x: number; y: number; n?: number }> = ({ x, y, n = 3 }) => {
+export const Steam: React.FC<{ x: number; y: number; n?: number }> = ({ x, y, n = 3 }) => {
   const frame = useCurrentFrame();
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -127,7 +127,7 @@ const Steam: React.FC<{ x: number; y: number; n?: number }> = ({ x, y, n = 3 }) 
   );
 };
 
-const QMarks: React.FC<{ at: number; x: number; y: number }> = ({ at, x, y }) => {
+export const QMarks: React.FC<{ at: number; x: number; y: number }> = ({ at, x, y }) => {
   const frame = useCurrentFrame();
   if (frame < at) return null;
   return (

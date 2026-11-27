@@ -23,7 +23,7 @@ export type Face = {
   itemR?: Item;
 };
 
-export type Item = "kettle" | "glass" | "string" | null;
+export type Item = "kettle" | "glass" | "string" | "wand" | null;
 
 export const NEUTRAL: Pose = {
   armL: 8, armR: 8, bendL: 10, bendR: 10, lean: 0, head: 0, jump: 0, squash: 1, lookX: 0, lookY: 0, brow: 0,
@@ -108,7 +108,8 @@ export const Person: React.FC<{
   seed?: number;
   flip?: boolean;
   kettleTilt?: number;
-}> = ({ kind, x, y, scale = 1, pose, face, seed = 0, flip, kettleTilt = 0 }) => {
+  cape?: boolean;
+}> = ({ kind, x, y, scale = 1, pose, face, seed = 0, flip, kettleTilt = 0, cape = false }) => {
   const frame = useCurrentFrame();
   const L = LOOK[kind];
   const sil = kind === "silhouette";
@@ -139,6 +140,15 @@ export const Person: React.FC<{
             {item === "kettle" && (
               <g transform={`rotate(${-absAngle}) translate(${-side * 10},30)`}>
                 <Kettle tilt={kettleTilt} />
+              </g>
+            )}
+            {item === "wand" && (
+              <g>
+                {/* chai ladle used as a magic wand, pointing along the forearm */}
+                <line x1={0} y1={0} x2={0} y2={120} stroke={OUT} strokeWidth={20} strokeLinecap="round" />
+                <line x1={0} y1={0} x2={0} y2={120} stroke="#8B5A2B" strokeWidth={9} strokeLinecap="round" />
+                <circle cx={0} cy={134} r={22} fill="#C0C7CF" stroke={OUT} strokeWidth={7} />
+                <path d="M 0 150 l 6 14 l 15 2 l -11 10 l 3 15 l -13 -7 l -13 7 l 3 -15 l -11 -10 l 15 -2 Z" fill="#FFE44D" stroke={OUT} strokeWidth={4} />
               </g>
             )}
             {item === "glass" && (
@@ -223,6 +233,28 @@ export const Person: React.FC<{
         {/* contact shadow */}
         <ellipse cx={0} cy={6} rx={L.torsoW * 0.75 * (1 - Math.min(0.5, pose.jump / 300))} ry={18} fill="#0004" />
         <g transform={`translate(0,${-pose.jump}) rotate(${pose.lean + sway * 0.4}) scale(${2 - pose.squash},${pose.squash})`}>
+          {/* magician's cape (behind the body) */}
+          {cape && (
+            <g transform={`rotate(${Math.sin(frame / 9 + seed) * 2},0,${neckY})`}>
+              <path
+                d={`M ${-L.torsoW * 0.42} ${neckY + 10} Q ${-L.torsoW * 1.05} ${hipY + 20} ${-L.torsoW * 0.95 - Math.sin(frame / 7) * 8} ${hipY + 70} L ${L.torsoW * 0.95 + Math.sin(frame / 7 + 1) * 8} ${hipY + 70} Q ${L.torsoW * 1.05} ${hipY + 20} ${L.torsoW * 0.42} ${neckY + 10} Z`}
+                fill="#6C3483"
+                stroke={OUT}
+                strokeWidth={SW}
+                strokeLinejoin="round"
+              />
+              <path d={`M ${-L.torsoW * 0.5} ${neckY + 14} L ${-L.torsoW * 0.75} ${neckY - 60} L ${-L.torsoW * 0.2} ${neckY + 4} Z`} fill="#8E44AD" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+              <path d={`M ${L.torsoW * 0.5} ${neckY + 14} L ${L.torsoW * 0.75} ${neckY - 60} L ${L.torsoW * 0.2} ${neckY + 4} Z`} fill="#8E44AD" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+              {[[-0.7, 0.45], [0.75, 0.6], [-0.55, 0.85]].map(([fx, fy], i) => (
+                <path
+                  key={i}
+                  transform={`translate(${L.torsoW * fx},${neckY + (hipY - neckY) * fy})`}
+                  d="M 0 -14 l 4 9 l 10 1 l -7 7 l 2 10 l -9 -5 l -9 5 l 2 -10 l -7 -7 l 10 -1 Z"
+                  fill="#FFE44D"
+                />
+              ))}
+            </g>
+          )}
           {/* legs */}
           <g transform={`translate(${-L.torsoW * 0.22},${hipY + 10})`}>
             <Limb len={L.legH - 18} w={40} color={L.bottom} />
@@ -353,14 +385,14 @@ export const pulse = (frame: number, at: number, len = 10) =>
   interpolate(frame, [at, at + len / 2, at + len], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
 /** Screen position of a hand (side -1 = viewer's left arm, 1 = right), for strings, pours, props. */
-export const handPos = (kind: Kind, pose: Pose, side: -1 | 1, x: number, y: number, scale: number) => {
+export const handPos = (kind: Kind, pose: Pose, side: -1 | 1, x: number, y: number, scale: number, extra = 0) => {
   const L = LOOK[kind];
   const shoulderY = -L.legH - L.torsoH + 26;
   const sx = side * (L.torsoW / 2 - 6);
   const rot = ((side === -1 ? pose.armL : -pose.armR) * Math.PI) / 180;
   const fore = ((side === -1 ? -pose.bendL : pose.bendR) * Math.PI) / 180;
   const a = L.arm;
-  const b = L.arm * 0.9 + 8;
+  const b = L.arm * 0.9 + 8 + extra;
   const ex = sx - a * Math.sin(rot);
   const ey = shoulderY + a * Math.cos(rot);
   const hx = ex - b * Math.sin(rot + fore);

@@ -61,4 +61,10 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   fingers, mouth movement, charpai/matka, distant fields.
 - `ChaiJaadu`: battery + age maths trick (idea from a Mystiqo reel's audio; not the user's account, so idea only).
   Our steps x5, +7, x20, +1886/+1885, minus birth year (= 100b + age). VALID ONLY IN 2026 (2027: 1887/1886).
-  2D, same Gopal chacha + platform as ChaiPaheli. Script in `src/videos/ChaiJaadu/script.md`. Status: waiting for voice.
+  2D, same Gopal chacha + platform as ChaiPaheli. Script in `src/videos/ChaiJaadu/script.md`.
+  Voice: `voice/chai_jaadu.mp3` (ElevenLabs "Viraj - Rich and Soft", s50 sim75) -> `public/jaadu/voice.wav` (34.48 s).
+  Times in `src/videos/ChaiJaadu/timing.ts` (Hindi pass skipped the birthday line; English pass + segments used).
+  Gopal got a magician cape (`cape` prop) and a chai-ladle wand (item "wand") in `ChaiPaheli/Person.tsx`;
+  `handPos(..., extra)` gives the wand tip. Phone calculator is screen-space HTML (always readable), worked example
+  64 -> 320 -> 327 -> 6540 -> 8426 -> 6430. ChaiPaheli.tsx now exports Dust/Sparkles/Steam/QMarks for reuse.
+  Half-size draft renders in ~1 min (2D). Status (2026-11-27): Stage 1 done, sheet + draft sent; waiting for "go to final".
