@@ -31,3 +31,5 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 
 ## Videos
 - `Test`: 5 s smoke test (gradient, STUDIO READY! pop-in, pop sfx). Output sent 2026-11-27.
+- `ChaiPaheli`: age riddle (idea only from an "older sibling half my age" reel). Gopal 10 / Chintu 5 then, Gopal 64 now -> **B) 59**.
+  Script in `src/videos/ChaiPaheli/script.md` (Hinglish, 10 lines, ~102 words). Status: waiting for voice in `voice/`; not built yet.
