@@ -29,7 +29,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 - Whisper splits "99%" into "99" and "%": look up `w:99`, not `w:99%`.
 - ffmpeg 6.1's `silenceremove` keeps ~0.46 s per pause, so `clean_voice` uses silencedetect + aselect instead to get exactly 0.15 s.
 - `tools/finish` in dynamic mode lands about 0.4 LU under target (-14.4 for -14); fine for upload.
-- Watermark: use `POS=bl` for reels, since top-left collides with the top chips.
+- Watermark: use `POS=bl` for reels (top-left collides with the top chips); if a character stands bottom-left, use `POS=br`.
 - loudnorm two-pass linear mode overshoots true peak when big gain is needed; `finish` uses dynamic mode in that case.
 
 ## Videos
@@ -67,4 +67,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   Gopal got a magician cape (`cape` prop) and a chai-ladle wand (item "wand") in `ChaiPaheli/Person.tsx`;
   `handPos(..., extra)` gives the wand tip. Phone calculator is screen-space HTML (always readable), worked example
   64 -> 320 -> 327 -> 6540 -> 8426 -> 6430. ChaiPaheli.tsx now exports Dust/Sparkles/Steam/QMarks for reuse.
-  Half-size draft renders in ~1 min (2D). Status (2026-11-27): Stage 1 done, sheet + draft sent; waiting for "go to final".
+  Half-size draft renders in ~1 min (2D), full size ~2.5 min.
+  Status (2026-11-27): FINAL sent: `out/chai_jaadu_final.mp4` (not in git), 36.5 s, -14.2 LUFS, true peak -2.4.
+  Watermark POS=br here (bl sat on Gopal's chin because he stands bottom-left). Caption + pinned comment in `post.md`.
+  Part 2 reveals the secret. Post before 31 Dec 2026.
