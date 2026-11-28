@@ -74,3 +74,6 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 - `FitratNahiBadalti`: moral reel in the painted AI-illustration look of a Socho Zara TV reel (idea only; not the user's
   account). User wants the SAME painted look, so images come from the user's ChatGPT/Gemini (prompts in script.md),
   saved to `refs/fitrat/01..14.png`; we animate them. Status: waiting for images + voice.
+- `LomdiAngoor`: story reel in the paper cut-out / felt look of a Naman Gupta reel (format + look only; our own story:
+  the fox could reach the grapes but saw a nest of sleeping chicks, said "khatte hain" and left hungry). All drawn in code.
+  Script in `src/videos/LomdiAngoor/script.md`. ~45-50 s. Status: waiting for voice (suggested Viraj).
