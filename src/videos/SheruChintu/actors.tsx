@@ -24,9 +24,9 @@ export const Cat: React.FC<{
   eyesColor?: string;
 }> = ({ frame, x, y, s = 1, face = "happy", armL = 10, armR = 10, tilt = 0, flip = false, run = false, bandage = false, bucket = false, silhouette, eyesColor }) => {
   const sil = !!silhouette;
-  const OR = sil ? silhouette! : "#F0973A";
-  const DK = sil ? silhouette! : "#C9671F";
-  const CR = sil ? silhouette! : "#FBE3C0";
+  // classic cartoon colours: blue-grey fur, white muzzle, chest and paws
+  const OR = sil ? silhouette! : "#7F8FA9";
+  const CR = sil ? silhouette! : "#F4F1EA";
   const ln = sil ? "none" : LINE;
   const breathe = 1 + Math.sin(frame / 12) * 0.015;
   const blink = !sil && face !== "dizzy" && (frame % 95 < 4 || frame % 230 < 4);
@@ -51,7 +51,7 @@ export const Cat: React.FC<{
     return (
       <g>
         <ellipse cx={cx} cy={cy} rx={27} ry={33} fill="#fff" stroke={LINE} strokeWidth={LW} />
-        <circle cx={cx + side * 3} cy={cy + 6} r={17} fill="#3FAE5A" />
+        <circle cx={cx + side * 3} cy={cy + 6} r={17} fill="#9ACD32" />
         <circle cx={cx + side * 3} cy={cy + 6} r={9} fill="#14110f" />
         <circle cx={cx + side * 3 + 5} cy={cy} r={4} fill="#fff" />
         {lid > 0 && (
@@ -104,7 +104,7 @@ export const Cat: React.FC<{
         {!sil && (
           <>
             <ellipse cx={0} cy={-108} rx={56} ry={86} fill={CR} />
-            <path d="M -92 -150 q 22 6 34 -4 M -96 -110 q 24 6 36 -4 M 92 -150 q -22 6 -34 -4 M 96 -110 q -24 6 -36 -4" stroke={DK} strokeWidth={8} fill="none" strokeLinecap="round" />
+
           </>
         )}
       </g>
@@ -120,7 +120,7 @@ export const Cat: React.FC<{
           <>
             <ellipse cx={-62} cy={-262} rx={46} ry={34} fill={CR} />
             <ellipse cx={62} cy={-262} rx={46} ry={34} fill={CR} />
-            <path d="M -14 -396 l 6 26 M 0 -400 l 0 28 M 14 -396 l -6 26" stroke={DK} strokeWidth={8} strokeLinecap="round" />
+
             <path d="M -12 -282 L 12 -282 L 0 -268 Z" fill="#E86F88" stroke={LINE} strokeWidth={3} strokeLinejoin="round" />
             <path d="M -40 -270 L -110 -284 M -40 -262 L -112 -258 M 40 -270 L 110 -284 M 40 -262 L 112 -258" stroke={LINE} strokeWidth={3} />
           </>
@@ -179,17 +179,15 @@ export const Mouse: React.FC<{ frame: number; x: number; y: number; s?: number; 
       <path d={`M 34 -24 C 90 -20 100 -70 ${70 + Math.sin(frame / 8) * 10} -90`} stroke="#E9A6A6" strokeWidth={4} fill="none" strokeLinecap="round" />
       <ellipse cx={-18} cy={-6} rx={18} ry={9} fill="#E9A6A6" stroke={LINE} strokeWidth={4} />
       <ellipse cx={18} cy={-6} rx={18} ry={9} fill="#E9A6A6" stroke={LINE} strokeWidth={4} />
-      <ellipse cx={0} cy={-52} rx={40} ry={48} fill="#D9C2A3" stroke={LINE} strokeWidth={LW} />
-      <ellipse cx={0} cy={-44} rx={24} ry={32} fill="#F4E6D2" />
-      {/* red scarf */}
-      <path d="M -34 -86 Q 0 -70 34 -86 L 30 -74 Q 0 -60 -30 -74 Z" fill="#D7372E" stroke={LINE} strokeWidth={3} />
-      <path d="M 18 -76 L 30 -46 L 18 -48 Z" fill="#D7372E" stroke={LINE} strokeWidth={3} />
+      <ellipse cx={0} cy={-52} rx={40} ry={48} fill="#A8693A" stroke={LINE} strokeWidth={LW} />
+      <ellipse cx={0} cy={-44} rx={24} ry={32} fill="#E9C9A0" />
       <g transform="translate(0,-118)">
-        <circle cx={-38} cy={-30} r={26} fill="#D9C2A3" stroke={LINE} strokeWidth={LW} />
+        <circle cx={-38} cy={-30} r={26} fill="#A8693A" stroke={LINE} strokeWidth={LW} />
         <circle cx={-38} cy={-30} r={15} fill="#F3A2A8" />
-        <circle cx={38} cy={-30} r={26} fill="#D9C2A3" stroke={LINE} strokeWidth={LW} />
+        <circle cx={38} cy={-30} r={26} fill="#A8693A" stroke={LINE} strokeWidth={LW} />
         <circle cx={38} cy={-30} r={15} fill="#F3A2A8" />
-        <ellipse cx={0} cy={0} rx={42} ry={38} fill="#D9C2A3" stroke={LINE} strokeWidth={LW} />
+        <ellipse cx={0} cy={0} rx={42} ry={38} fill="#A8693A" stroke={LINE} strokeWidth={LW} />
+        <ellipse cx={0} cy={12} rx={28} ry={22} fill="#E9C9A0" />
         {face === "laugh" || face === "love" || blink ? (
           <>
             <path d="M -22 -6 q 8 -10 16 0 M 6 -6 q 8 -10 16 0" stroke={LINE} strokeWidth={4} fill="none" strokeLinecap="round" />

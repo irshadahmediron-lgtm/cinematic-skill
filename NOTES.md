@@ -88,4 +88,6 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   scarf), not Tom & Jerry likenesses. Daytime flat-vector room (user asked for day instead of night).
   Captions from Whisper word times (full pass + separate passes for 37.6-71 s). Scenes shifted up 220 px so the bottom
   caption sits under the characters' feet (never on a face). 72.5 s (audio 71.03 s + 1.5 s Follow tap).
-  Status (2026-11-28): Stage 1 done, sheet + draft sent. Waiting for fixes or "go to final".
+  User then asked for the classic cartoon colours (blue-grey cat with white muzzle/chest, brown mouse, no scarf),
+  for private use, not for posting. Shapes are still our own designs.
+  Status (2026-11-28): FINAL sent: `out/sheru_final.mp4` (not in git), 72.5 s, finished with tools/finish.
