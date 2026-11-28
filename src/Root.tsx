@@ -5,6 +5,7 @@ import { ChaiPaheli } from "./videos/ChaiPaheli/ChaiPaheli";
 import { DURATION as CHAI_DURATION } from "./videos/ChaiPaheli/timing";
 import { BhainsBatwara } from "./videos/BhainsBatwara/BhainsBatwara";
 import { ChaiJaadu } from "./videos/ChaiJaadu/ChaiJaadu";
+import { LomdiStyleTest } from "./videos/LomdiAngoor/StyleTest";
 import { DURATION as JAADU_DURATION } from "./videos/ChaiJaadu/timing";
 import { DURATION as BHAINS_DURATION } from "./videos/BhainsBatwara/timing";
 
@@ -16,6 +17,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ChaiPaheli" component={ChaiPaheli} durationInFrames={CHAI_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="BhainsBatwara" component={BhainsBatwara} durationInFrames={BHAINS_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="ChaiJaadu" component={ChaiJaadu} durationInFrames={JAADU_DURATION} fps={30} width={1080} height={1920} />
+      <Composition id="LomdiStyleTest" component={LomdiStyleTest} durationInFrames={60} fps={30} width={1080} height={1920} />
     </>
   );
 };
