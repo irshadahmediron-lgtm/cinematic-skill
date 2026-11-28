@@ -81,3 +81,11 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   lighter sliver below (paper thickness) + fibre texture + soft drop shadow; concentric moon sheets, punched-out stars
   (evenodd holes over a warm back sheet), scalloped pines, paper clouds, hopping rabbit with squash/stretch and a contact
   shadow that tightens on each landing. This crisp-paper look matches well in code (better than the felt/watercolour look).
+- `SheruChintu` (composition id SheruChintu): remake of the user's Story Wala Tom & Jerry reel. User says Story Wala is
+  their own account, so their audio and script are reused unchanged (`public/sheru/voice.wav`, extracted from the reel;
+  it already has a music bed and sits at -14.2 LUFS, so no extra music, only quiet sfx). The narration still says
+  "Tom" and "Jerry"; the user accepted that risk. Characters are OUR designs (orange tabby cat, beige mouse with a red
+  scarf), not Tom & Jerry likenesses. Daytime flat-vector room (user asked for day instead of night).
+  Captions from Whisper word times (full pass + separate passes for 37.6-71 s). Scenes shifted up 220 px so the bottom
+  caption sits under the characters' feet (never on a face). 72.5 s (audio 71.03 s + 1.5 s Follow tap).
+  Status (2026-11-28): Stage 1 done, sheet + draft sent. Waiting for fixes or "go to final".
