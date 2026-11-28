@@ -77,3 +77,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 - `LomdiAngoor`: story reel in the paper cut-out / felt look of a Naman Gupta reel (format + look only; our own story:
   the fox could reach the grapes but saw a nest of sleeping chicks, said "khatte hain" and left hungry). All drawn in code.
   Script in `src/videos/LomdiAngoor/script.md`. ~45-50 s. Status: waiting for voice (suggested Viraj).
+- `PaperRabbit`: 6 s style test from the user's own prompt (layered paper cut-out night scene). `Sheet` = flat sheet +
+  lighter sliver below (paper thickness) + fibre texture + soft drop shadow; concentric moon sheets, punched-out stars
+  (evenodd holes over a warm back sheet), scalloped pines, paper clouds, hopping rabbit with squash/stretch and a contact
+  shadow that tightens on each landing. This crisp-paper look matches well in code (better than the felt/watercolour look).
