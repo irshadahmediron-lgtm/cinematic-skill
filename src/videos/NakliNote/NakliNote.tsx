@@ -553,10 +553,10 @@ const FollowButton: React.FC = () => {
   const pressed = local >= tap && local < tap + 5;
   const done = local >= tap + 3;
   const cx = interpolate(local, [0, tap - 4, tap, tap + 14, tap + 30], [980, 620, 610, 650, 1100], { extrapolateRight: "clamp" });
-  const cy = interpolate(local, [0, tap - 4, tap, tap + 14, tap + 30], [1500, 920, 910, 940, 1500], { extrapolateRight: "clamp" });
+  const cy = interpolate(local, [0, tap - 4, tap, tap + 14, tap + 30], [1800, 1490, 1480, 1510, 1800], { extrapolateRight: "clamp" });
   return (
     <>
-      <div style={{ position: "absolute", left: 540, top: 900, transform: `translate(-50%,-50%) scale(${btn * (pressed ? 0.88 : 1)}, ${btn * (pressed ? 0.82 : 1)})` }}>
+      <div style={{ position: "absolute", left: 540, top: 1470, transform: `translate(-50%,-50%) scale(${btn * (pressed ? 0.88 : 1)}, ${btn * (pressed ? 0.82 : 1)})` }}>
         <div style={{ background: done ? "#27AE60" : "#E74C3C", border: `9px solid ${OUT}`, borderRadius: 80, padding: "20px 60px 26px", boxShadow: `0 ${pressed ? 4 : 14}px 0 ${OUT}` }}>
           <Outlined size={84} color="#fff" stroke={0} style={{ textShadow: "none" }}>
             {done ? "FOLLOWING" : "FOLLOW"}

@@ -29,7 +29,7 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
 - Whisper splits "99%" into "99" and "%": look up `w:99`, not `w:99%`.
 - ffmpeg 6.1's `silenceremove` keeps ~0.46 s per pause, so `clean_voice` uses silencedetect + aselect instead to get exactly 0.15 s.
 - `tools/finish` in dynamic mode lands about 0.4 LU under target (-14.4 for -14); fine for upload.
-- Watermark: use `POS=bl` for reels (top-left collides with the top chips); if a character stands bottom-left, use `POS=br`.
+- Watermark: use `POS=bl` for reels (top-left collides with the top chips); if a character stands bottom-left, use `POS=br`; for street-shop scenes use `POS=bc`.
 - loudnorm two-pass linear mode overshoots true peak when big gain is needed; `finish` uses dynamic mode in that case.
 
 ## Videos
@@ -108,4 +108,6 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   `src/videos/NakliNote/shop.tsx` = our own front-view street stalls (GOPAL CHAI CORNER, PAPPU PAAN BHANDAR) with sign,
   striped awning, marigold garland, product shelves, clock, counter (keeper behind it), road for customers, plus an
   `Interior` set for close-ups (note slide, cash chest + moth, AAJ KA HISAAB ledger with A-D tiles + countdown, locked chest).
-  Status (2026-11-29): shop version Stage 1 done, sheet + draft sent; waiting for fixes or "go to final".
+  Status (2026-11-29): FINAL sent: `out/nakli_note_final.mp4` (not in git), 37.1 s, -14.0 LUFS, true peak -2.2.
+  Watermark POS=bc (new in tools/finish: bottom centre over the road; bl/br sat on customers' faces). Follow button moved
+  onto the counter front so it does not cover Gopal. Caption + pinned comment in `post.md`. Part 2 reveals B) Rs 200.

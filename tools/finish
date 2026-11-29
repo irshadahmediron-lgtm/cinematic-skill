@@ -3,7 +3,7 @@
 #   - loudness -14 LUFS, true peak -1.5 dBTP (two-pass loudnorm)
 #   - watermark PNG overlaid at 30% opacity (top-left safe area by default)
 # Usage: tools/finish out/video.mp4 [out/video_final.mp4] [public/watermark.png]
-#   POS=tl|tr|bl|br|center  (default tl; avoids the bottom 300 px and right edge UI)
+#   POS=tl|tr|bl|br|center|bc  (default tl; avoids the bottom 300 px and right edge UI)
 set -euo pipefail
 
 in="${1:?usage: tools/finish <input.mp4> [output.mp4] [watermark.png]}"
@@ -18,6 +18,7 @@ case "$POS" in
   bl) xy="x=60:y=H-h-340" ;;
   br) xy="x=W-w-140:y=H-h-340" ;;
   center) xy="x=(W-w)/2:y=(H-h)/2" ;;
+  bc) xy="x=(W-w)/2:y=H-h-40" ;;
   *) echo "bad POS"; exit 1 ;;
 esac
 
