@@ -23,7 +23,7 @@ export type Face = {
   itemR?: Item;
 };
 
-export type Item = "kettle" | "glass" | "string" | "wand" | "note" | "samosa" | null;
+export type Item = "kettle" | "glass" | "string" | "wand" | "note" | "samosa" | "rifle" | null;
 
 export const NEUTRAL: Pose = {
   armL: 8, armR: 8, bendL: 10, bendR: 10, lean: 0, head: 0, jump: 0, squash: 1, lookX: 0, lookY: 0, brow: 0,
@@ -53,7 +53,7 @@ export const usePose = (keys: Key[], blend = 7): { pose: Pose; face: Face } => {
   return { pose, face };
 };
 
-type Kind = "oldGopal" | "kidGopal" | "kidChintu" | "silhouette" | "stranger" | "pappu";
+type Kind = "oldGopal" | "kidGopal" | "kidChintu" | "silhouette" | "stranger" | "pappu" | "bheem" | "daku";
 
 const LOOK: Record<Kind, {
   headR: number; torsoW: number; torsoH: number; legH: number; arm: number; skin: string; top: string; bottom: string; hair: string;
@@ -63,6 +63,8 @@ const LOOK: Record<Kind, {
   kidChintu: { headR: 94, torsoW: 118, torsoH: 118, legH: 84, arm: 62, skin: "#DDA676", top: "#2ECC71", bottom: "#8E5A2B", hair: "#22160F" },
   silhouette: { headR: 94, torsoW: 118, torsoH: 118, legH: 84, arm: 62, skin: "#140a22", top: "#140a22", bottom: "#140a22", hair: "#140a22" },
   stranger: { headR: 100, torsoW: 160, torsoH: 205, legH: 140, arm: 86, skin: "#C68E63", top: "#3D3D4F", bottom: "#2C2C38", hair: "#1a1a1a" },
+  bheem: { headR: 106, torsoW: 150, torsoH: 190, legH: 136, arm: 84, skin: "#C98B5E", top: "#F5C518", bottom: "#F4EBD6", hair: "#1a120c" },
+  daku: { headR: 116, torsoW: 210, torsoH: 215, legH: 140, arm: 96, skin: "#A8714A", top: "#2E2A3A", bottom: "#F4EBD6", hair: "#1a120c" },
   pappu: { headR: 110, torsoW: 196, torsoH: 188, legH: 118, arm: 84, skin: "#D9A273", top: "#27AE60", bottom: "#F4EBD6", hair: "#1a120c" },
 };
 
@@ -151,6 +153,13 @@ export const Person: React.FC<{
                 <line x1={0} y1={0} x2={0} y2={120} stroke="#8B5A2B" strokeWidth={9} strokeLinecap="round" />
                 <circle cx={0} cy={134} r={22} fill="#C0C7CF" stroke={OUT} strokeWidth={7} />
                 <path d="M 0 150 l 6 14 l 15 2 l -11 10 l 3 15 l -13 -7 l -13 7 l 3 -15 l -11 -10 l 15 -2 Z" fill="#FFE44D" stroke={OUT} strokeWidth={4} />
+              </g>
+            )}
+            {item === "rifle" && (
+              <g transform={`rotate(${-absAngle - 35})`}>
+                <rect x={-30} y={-170} width={18} height={250} rx={6} fill="#3b3b3b" stroke={OUT} strokeWidth={5} />
+                <path d="M -40 40 L -6 40 L 10 140 L -46 140 Z" fill="#8B5A2B" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+                <rect x={-34} y={-10} width={30} height={50} rx={6} fill="#8B5A2B" stroke={OUT} strokeWidth={5} />
               </g>
             )}
             {item === "note" && (
@@ -306,6 +315,16 @@ export const Person: React.FC<{
                 <circle cx={0} cy={neckY + 110} r={6} fill={OUT} />
               </>
             )}
+            {kind === "daku" && (
+              <>
+                <path d={`M ${-L.torsoW / 2 + 20} ${neckY + 10} L ${L.torsoW / 2 - 20} ${hipY - 20}`} stroke="#8B5A2B" strokeWidth={26} strokeLinecap="round" />
+                {[0.15, 0.3, 0.45, 0.6, 0.75].map((t, i) => (
+                  <rect key={i} x={-L.torsoW / 2 + 20 + (L.torsoW - 40) * t - 6} y={neckY + 10 + (hipY - neckY - 30) * t - 14} width={12} height={22} rx={3} fill="#D4A017" stroke={OUT} strokeWidth={3} transform={`rotate(40,${-L.torsoW / 2 + 20 + (L.torsoW - 40) * t},${neckY + 10 + (hipY - neckY - 30) * t})`} />
+                ))}
+                <rect x={-L.torsoW / 2 + 4} y={hipY - 40} width={L.torsoW - 8} height={30} fill="#C0392B" stroke={OUT} strokeWidth={5} />
+              </>
+            )}
+            {kind === "bheem" && <path d={`M -24 ${neckY + 10} L 0 ${neckY + 50} L 24 ${neckY + 10}`} stroke="#D35400" strokeWidth={8} fill="none" strokeLinecap="round" />}
             {kind === "kidGopal" && <path d={`M -30 ${neckY + 60} l 20 -14 l 20 14 l 20 -14`} stroke="#fff" strokeWidth={8} fill="none" strokeLinecap="round" />}
             {kind === "kidChintu" && <circle cx={0} cy={neckY + 60} r={16} fill="#F1C40F" stroke={OUT} strokeWidth={6} />}
           </g>
@@ -340,7 +359,16 @@ export const Person: React.FC<{
                 ))}
               </g>
             )}
-            {!sil && kind !== "oldGopal" && kind !== "pappu" && (
+            {!sil && kind === "bheem" && (
+              <path
+                d={`M ${-L.headR * 0.95} ${headCY - 10} Q ${-L.headR * 1.05} ${headCY - L.headR * 1.1} ${-L.headR * 0.3} ${headCY - L.headR * 1.0} L ${-L.headR * 0.1} ${headCY - L.headR * 1.45} L ${L.headR * 0.15} ${headCY - L.headR * 1.0} Q ${L.headR * 1.05} ${headCY - L.headR * 1.1} ${L.headR * 0.95} ${headCY - 10} Q ${L.headR * 0.5} ${headCY - L.headR * 0.55} ${-L.headR * 0.95} ${headCY - 10} Z`}
+                fill={L.hair}
+                stroke={OUT}
+                strokeWidth={SW}
+                strokeLinejoin="round"
+              />
+            )}
+            {!sil && kind !== "oldGopal" && kind !== "pappu" && kind !== "bheem" && kind !== "daku" && (
               <path
                 d={`M ${-L.headR * 0.98} ${headCY - 6} Q ${-L.headR} ${headCY - L.headR * 1.25} 0 ${headCY - L.headR * 1.05} Q ${L.headR * 1.1} ${headCY - L.headR * 1.2} ${L.headR * 0.98} ${headCY - 6} Q ${L.headR * 0.6} ${headCY - L.headR * 0.55} ${L.headR * 0.1} ${headCY - L.headR * 0.62} Q ${-L.headR * 0.5} ${headCY - L.headR * 0.4} ${-L.headR * 0.98} ${headCY - 6} Z`}
                 fill={L.hair}
@@ -357,13 +385,13 @@ export const Person: React.FC<{
                 <path
                   d={`M ${-eyeX - er} ${browY + (worried ? 8 : -4)} L ${-eyeX + er} ${browY + (worried ? -8 : 2)}`}
                   stroke={kind === "oldGopal" ? "#eee" : OUT}
-                  strokeWidth={kind === "oldGopal" ? 16 : 10}
+                  strokeWidth={kind === "oldGopal" || kind === "daku" ? 16 : 10}
                   strokeLinecap="round"
                 />
                 <path
                   d={`M ${eyeX + er} ${browY + (worried ? 8 : -4)} L ${eyeX - er} ${browY + (worried ? -8 : 2)}`}
                   stroke={kind === "oldGopal" ? "#eee" : OUT}
-                  strokeWidth={kind === "oldGopal" ? 16 : 10}
+                  strokeWidth={kind === "oldGopal" || kind === "daku" ? 16 : 10}
                   strokeLinecap="round"
                 />
                 {kind === "oldGopal" && (
@@ -400,6 +428,19 @@ export const Person: React.FC<{
                 <path d={`M ${-L.headR * 0.75} ${headCY - L.headR * 0.62} C ${-L.headR * 0.8} ${headCY - L.headR * 1.4} ${L.headR * 0.8} ${headCY - L.headR * 1.4} ${L.headR * 0.75} ${headCY - L.headR * 0.62} Z`} fill="#6b4a2e" stroke={OUT} strokeWidth={6} />
                 <rect x={-L.headR * 0.75} y={headCY - L.headR * 0.82} width={L.headR * 1.5} height={L.headR * 0.16} fill="#2c1d12" />
                 <path d={`M ${-L.headR * 0.3} ${mouthY - 14} q ${L.headR * 0.3} -10 ${L.headR * 0.6} 0`} stroke="#1a1a1a" strokeWidth={7} fill="none" strokeLinecap="round" />
+              </g>
+            )}
+            {kind === "daku" && (
+              <g>
+                {/* black turban with red band, tail at the back */}
+                <path d={`M ${-L.headR * 1.05} ${headCY - L.headR * 0.25} C ${-L.headR * 1.15} ${headCY - L.headR * 1.35} ${L.headR * 1.15} ${headCY - L.headR * 1.35} ${L.headR * 1.05} ${headCY - L.headR * 0.25} Q 0 ${headCY - L.headR * 0.5} ${-L.headR * 1.05} ${headCY - L.headR * 0.25} Z`} fill="#1d1a24" stroke={OUT} strokeWidth={SW} />
+                <path d={`M ${-L.headR * 1.0} ${headCY - L.headR * 0.42} Q 0 ${headCY - L.headR * 0.7} ${L.headR * 1.0} ${headCY - L.headR * 0.42}`} stroke="#C0392B" strokeWidth={16} fill="none" />
+                <path d={`M ${L.headR * 0.95} ${headCY - L.headR * 0.5} q ${L.headR * 0.5} ${L.headR * 0.2} ${L.headR * 0.35} ${L.headR * 0.9}`} stroke="#1d1a24" strokeWidth={26} fill="none" strokeLinecap="round" />
+                {/* huge curled moustache + stubble */}
+                <path d={`M 0 ${mouthY - 22} C ${-L.headR * 0.5} ${mouthY - 40} ${-L.headR * 0.85} ${mouthY - 10} ${-L.headR * 0.95} ${mouthY - 40} C ${-L.headR * 0.8} ${mouthY + 12} ${-L.headR * 0.3} ${mouthY + 2} 0 ${mouthY - 6} C ${L.headR * 0.3} ${mouthY + 2} ${L.headR * 0.8} ${mouthY + 12} ${L.headR * 0.95} ${mouthY - 40} C ${L.headR * 0.85} ${mouthY - 10} ${L.headR * 0.5} ${mouthY - 40} 0 ${mouthY - 22} Z`} fill="#1a120c" stroke={OUT} strokeWidth={5} />
+                <path d={`M ${-L.headR * 0.55} ${mouthY + 24} Q 0 ${mouthY + 70} ${L.headR * 0.55} ${mouthY + 24}`} stroke="#3a2a1e" strokeWidth={22} fill="none" opacity={0.35} />
+                <rect x={-6} y={headCY - L.headR * 0.42} width={12} height={34} rx={5} fill="#C0392B" />
+                <path d={`M ${eyeX + er * 0.4} ${eyeY + er * 1.3} l ${er * 0.9} ${er * 1.2} M ${eyeX + er * 0.7} ${eyeY + er * 1.5} l ${-er * 0.4} ${er * 0.3} M ${eyeX + er * 1.0} ${eyeY + er * 1.9} l ${-er * 0.4} ${er * 0.3}`} stroke="#7a2a2a" strokeWidth={5} strokeLinecap="round" />
               </g>
             )}
             {kind === "pappu" && (

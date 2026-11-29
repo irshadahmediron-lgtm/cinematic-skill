@@ -113,4 +113,9 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   onto the counter front so it does not cover Gopal. Caption + pinned comment in `post.md`. Part 2 reveals B) Rs 200.
 - `TeenDarwaze`: 3-doors riddle (idea from a Riddle Lantern reel). User asked for Bheem + Daku Mangal Singh and NO Gopal
   chacha. Our doors: boiling oil, 100 rifle dacoits, a cheetah starved 5 years -> answer **3**. Script in
-  `src/videos/TeenDarwaze/script.md`. Status: waiting for voice.
+  `src/videos/TeenDarwaze/script.md`. Voice: first take dropped "saal se kuch" (breaks the riddle) -> user re-generated;
+  `voice/teen_darwaze.mp3` (Viraj re-take) -> `public/darwaze/voice.wav` (36.71 s), cheetah line verified.
+  New Person kinds "bheem" (yellow kurta, spiky hair) and "daku" (black turban with red band, curled moustache, scar,
+  bandolier, red sash), item "rifle". Fort courtyard + 3 arched doors (Door opens with two leaves), dangers inside
+  (oil well, dacoit silhouettes, cheetah + flipping "5 SAAL" calendar), real 30 s countdown clock at the top.
+  Status (2026-11-29): Stage 1 done, sheet + draft sent; waiting for fixes or "go to final".
