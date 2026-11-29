@@ -23,7 +23,7 @@ export type Face = {
   itemR?: Item;
 };
 
-export type Item = "kettle" | "glass" | "string" | "wand" | null;
+export type Item = "kettle" | "glass" | "string" | "wand" | "note" | "samosa" | null;
 
 export const NEUTRAL: Pose = {
   armL: 8, armR: 8, bendL: 10, bendR: 10, lean: 0, head: 0, jump: 0, squash: 1, lookX: 0, lookY: 0, brow: 0,
@@ -53,7 +53,7 @@ export const usePose = (keys: Key[], blend = 7): { pose: Pose; face: Face } => {
   return { pose, face };
 };
 
-type Kind = "oldGopal" | "kidGopal" | "kidChintu" | "silhouette";
+type Kind = "oldGopal" | "kidGopal" | "kidChintu" | "silhouette" | "stranger" | "pappu";
 
 const LOOK: Record<Kind, {
   headR: number; torsoW: number; torsoH: number; legH: number; arm: number; skin: string; top: string; bottom: string; hair: string;
@@ -62,6 +62,8 @@ const LOOK: Record<Kind, {
   kidGopal: { headR: 104, torsoW: 140, torsoH: 146, legH: 104, arm: 74, skin: "#D69A6A", top: "#2E86DE", bottom: "#34495E", hair: "#22160F" },
   kidChintu: { headR: 94, torsoW: 118, torsoH: 118, legH: 84, arm: 62, skin: "#DDA676", top: "#2ECC71", bottom: "#8E5A2B", hair: "#22160F" },
   silhouette: { headR: 94, torsoW: 118, torsoH: 118, legH: 84, arm: 62, skin: "#140a22", top: "#140a22", bottom: "#140a22", hair: "#140a22" },
+  stranger: { headR: 100, torsoW: 160, torsoH: 205, legH: 140, arm: 86, skin: "#C68E63", top: "#3D3D4F", bottom: "#2C2C38", hair: "#1a1a1a" },
+  pappu: { headR: 110, torsoW: 196, torsoH: 188, legH: 118, arm: 84, skin: "#D9A273", top: "#27AE60", bottom: "#F4EBD6", hair: "#1a120c" },
 };
 
 const SW = 8;
@@ -149,6 +151,19 @@ export const Person: React.FC<{
                 <line x1={0} y1={0} x2={0} y2={120} stroke="#8B5A2B" strokeWidth={9} strokeLinecap="round" />
                 <circle cx={0} cy={134} r={22} fill="#C0C7CF" stroke={OUT} strokeWidth={7} />
                 <path d="M 0 150 l 6 14 l 15 2 l -11 10 l 3 15 l -13 -7 l -13 7 l 3 -15 l -11 -10 l 15 -2 Z" fill="#FFE44D" stroke={OUT} strokeWidth={4} />
+              </g>
+            )}
+            {item === "note" && (
+              <g transform={`rotate(${-absAngle}) translate(0,-10)`}>
+                <rect x={-58} y={-30} width={116} height={60} rx={6} fill="#F4B740" stroke={OUT} strokeWidth={6} />
+                <circle cx={-30} cy={0} r={14} fill="#E59A1F" />
+                <text x={20} y={12} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={30} fill={OUT} transform={flip ? "translate(40,0) scale(-1,1)" : undefined}>200</text>
+              </g>
+            )}
+            {item === "samosa" && (
+              <g transform={`rotate(${-absAngle}) translate(0,-14)`}>
+                <path d="M -40 22 L 0 -40 L 40 22 Z" fill="#E1A040" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+                <path d="M -20 10 L 0 -18 M 6 12 L 18 -6" stroke="#B8752A" strokeWidth={4} />
               </g>
             )}
             {item === "glass" && (
@@ -318,7 +333,14 @@ export const Person: React.FC<{
                 />
               </>
             )}
-            {!sil && kind !== "oldGopal" && (
+            {!sil && kind === "pappu" && (
+              <g>
+                {[-0.8, -0.45, -0.1, 0.25, 0.6, 0.85].map((fx, i) => (
+                  <circle key={i} cx={L.headR * fx} cy={headCY - L.headR * (0.78 + (i % 2) * 0.12)} r={L.headR * 0.3} fill={L.hair} stroke={OUT} strokeWidth={6} />
+                ))}
+              </g>
+            )}
+            {!sil && kind !== "oldGopal" && kind !== "pappu" && (
               <path
                 d={`M ${-L.headR * 0.98} ${headCY - 6} Q ${-L.headR} ${headCY - L.headR * 1.25} 0 ${headCY - L.headR * 1.05} Q ${L.headR * 1.1} ${headCY - L.headR * 1.2} ${L.headR * 0.98} ${headCY - 6} Q ${L.headR * 0.6} ${headCY - L.headR * 0.55} ${L.headR * 0.1} ${headCY - L.headR * 0.62} Q ${-L.headR * 0.5} ${headCY - L.headR * 0.4} ${-L.headR * 0.98} ${headCY - 6} Z`}
                 fill={L.hair}
@@ -366,6 +388,26 @@ export const Person: React.FC<{
                 <circle cx={-eyeX - 10} cy={headCY + L.headR * 0.38} r={L.headR * 0.12} fill="#ff6b6b44" />
                 <circle cx={eyeX + 10} cy={headCY + L.headR * 0.38} r={L.headR * 0.12} fill="#ff6b6b44" />
               </>
+            )}
+            {kind === "stranger" && (
+              <g>
+                {/* dark glasses + fedora */}
+                <rect x={-eyeX - er * 1.4} y={eyeY - er * 1.0} width={er * 2.8} height={er * 2} rx={er * 0.8} fill="#111" stroke={OUT} strokeWidth={5} />
+                <rect x={eyeX - er * 1.4} y={eyeY - er * 1.0} width={er * 2.8} height={er * 2} rx={er * 0.8} fill="#111" stroke={OUT} strokeWidth={5} />
+                <line x1={-eyeX + er * 1.4} y1={eyeY} x2={eyeX - er * 1.4} y2={eyeY} stroke="#111" strokeWidth={6} />
+                <rect x={-eyeX - er * 0.6} y={eyeY - er * 0.6} width={er * 0.7} height={er * 0.35} rx={3} fill="#fff" opacity={0.5} />
+                <ellipse cx={0} cy={headCY - L.headR * 0.62} rx={L.headR * 1.35} ry={L.headR * 0.2} fill="#5a3b24" stroke={OUT} strokeWidth={6} />
+                <path d={`M ${-L.headR * 0.75} ${headCY - L.headR * 0.62} C ${-L.headR * 0.8} ${headCY - L.headR * 1.4} ${L.headR * 0.8} ${headCY - L.headR * 1.4} ${L.headR * 0.75} ${headCY - L.headR * 0.62} Z`} fill="#6b4a2e" stroke={OUT} strokeWidth={6} />
+                <rect x={-L.headR * 0.75} y={headCY - L.headR * 0.82} width={L.headR * 1.5} height={L.headR * 0.16} fill="#2c1d12" />
+                <path d={`M ${-L.headR * 0.3} ${mouthY - 14} q ${L.headR * 0.3} -10 ${L.headR * 0.6} 0`} stroke="#1a1a1a" strokeWidth={7} fill="none" strokeLinecap="round" />
+              </g>
+            )}
+            {kind === "pappu" && (
+              <g>
+                {/* paan-red lips + thin moustache */}
+                <ellipse cx={0} cy={mouthY + 4} rx={L.headR * 0.22} ry={L.headR * 0.08} fill="#C0392B" opacity={0.85} />
+                <path d={`M ${-L.headR * 0.32} ${mouthY - 16} q ${L.headR * 0.32} -12 ${L.headR * 0.64} 0`} stroke={OUT} strokeWidth={6} fill="none" strokeLinecap="round" />
+              </g>
             )}
             {sil && (
               <text x={0} y={headCY + 40} textAnchor="middle" fontSize={L.headR * 1.3} fontWeight={800} fontFamily="Poppins" fill="#FFE44D" stroke={OUT} strokeWidth={8} paintOrder="stroke">

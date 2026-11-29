@@ -100,4 +100,8 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   (water displacement filter + big PNG layers).
 - `NakliNote`: fake-note loss riddle (idea from a Riddle Lantern reel; our own story). Gopal chacha, stranger, Pappu
   paan-wala; Rs 80 goods, fake Rs 200 note, Rs 120 change. Answer **B) Rs 200**. Script in `src/videos/NakliNote/script.md`.
-  2D like ChaiPaheli. Status: waiting for voice (Jessica).
+  2D like ChaiPaheli. Voice: `voice/nakli_note.mp3` (ElevenLabs "Viraj") -> `public/nakli/voice.wav` (35.22 s).
+  New Person kinds "stranger" (dark coat, sunglasses, fedora) and "pappu" (green kurta, curly hair, paan-red lips),
+  new items "note" and "samosa" (note text counter-flips when the character is flipped). Gags: NAKLI? stamp, rain cloud,
+  moth from the empty galla, winged notes, Pappu running with dust, NAKLI stamp on a white patch.
+  Status (2026-11-29): Stage 1 done, sheet + draft sent; waiting for fixes or "go to final".

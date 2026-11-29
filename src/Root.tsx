@@ -9,6 +9,8 @@ import { LomdiStyleTest } from "./videos/LomdiAngoor/StyleTest";
 import { PaperRabbit } from "./videos/PaperRabbit/PaperRabbit";
 import { SheruChintu } from "./videos/SheruChintu/SheruChintu";
 import { StorybookDemo } from "./videos/StorybookDemo/StorybookDemo";
+import { NakliNote } from "./videos/NakliNote/NakliNote";
+import { DURATION as NAKLI_DURATION } from "./videos/NakliNote/timing";
 import { DEMO_STORY } from "./videos/StorybookDemo/story";
 import { DURATION as SHERU_DURATION } from "./videos/SheruChintu/timing";
 import { DURATION as JAADU_DURATION } from "./videos/ChaiJaadu/timing";
@@ -26,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PaperRabbit" component={PaperRabbit} durationInFrames={180} fps={30} width={1080} height={1920} />
       <Composition id="SheruChintu" component={SheruChintu} durationInFrames={SHERU_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="StorybookDemo" component={StorybookDemo} durationInFrames={Math.round(DEMO_STORY.duration * 30)} fps={30} width={1080} height={1920} />
+      <Composition id="NakliNote" component={NakliNote} durationInFrames={NAKLI_DURATION} fps={30} width={1080} height={1920} />
     </>
   );
 };

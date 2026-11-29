@@ -1,0 +1,689 @@
+{
+ "source": "whisper",
+ "audio": "public/nakli/voice.wav",
+ "duration": 35.218,
+ "words": [
+  {
+   "word": "A",
+   "start": 0.0,
+   "end": 0.3,
+   "line": 0
+  },
+  {
+   "word": "fake",
+   "start": 0.3,
+   "end": 0.68,
+   "line": 0
+  },
+  {
+   "word": "note",
+   "start": 0.68,
+   "end": 1.02,
+   "line": 0
+  },
+  {
+   "word": "ruined",
+   "start": 1.02,
+   "end": 1.48,
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 1.48,
+   "end": 2.36,
+   "line": 0
+  },
+  {
+   "word": "entire",
+   "start": 2.36,
+   "end": 2.98,
+   "line": 0
+  },
+  {
+   "word": "day",
+   "start": 2.98,
+   "end": 3.42,
+   "line": 0
+  },
+  {
+   "word": "of",
+   "start": 3.42,
+   "end": 3.92,
+   "line": 0
+  },
+  {
+   "word": "Gopal",
+   "start": 3.92,
+   "end": 3.92,
+   "line": 0
+  },
+  {
+   "word": "Chacha.",
+   "start": 3.92,
+   "end": 3.92,
+   "line": 0
+  },
+  {
+   "word": "A",
+   "start": 4.16,
+   "end": 4.48,
+   "line": 1
+  },
+  {
+   "word": "stranger",
+   "start": 4.48,
+   "end": 4.98,
+   "line": 1
+  },
+  {
+   "word": "came",
+   "start": 4.98,
+   "end": 5.3,
+   "line": 1
+  },
+  {
+   "word": "in",
+   "start": 5.3,
+   "end": 5.32,
+   "line": 1
+  },
+  {
+   "word": "the",
+   "start": 5.32,
+   "end": 5.32,
+   "line": 1
+  },
+  {
+   "word": "morning,",
+   "start": 5.32,
+   "end": 5.32,
+   "line": 1
+  },
+  {
+   "word": "took",
+   "start": 5.56,
+   "end": 5.58,
+   "line": 1
+  },
+  {
+   "word": "80",
+   "start": 5.58,
+   "end": 5.78,
+   "line": 1
+  },
+  {
+   "word": "rupees",
+   "start": 5.78,
+   "end": 6.02,
+   "line": 1
+  },
+  {
+   "word": "of",
+   "start": 6.02,
+   "end": 6.18,
+   "line": 1
+  },
+  {
+   "word": "tea",
+   "start": 6.18,
+   "end": 6.44,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 6.44,
+   "end": 6.68,
+   "line": 1
+  },
+  {
+   "word": "samosa",
+   "start": 6.68,
+   "end": 7.1,
+   "line": 1
+  },
+  {
+   "word": "and",
+   "start": 7.1,
+   "end": 7.68,
+   "line": 2
+  },
+  {
+   "word": "gave",
+   "start": 7.68,
+   "end": 7.72,
+   "line": 2
+  },
+  {
+   "word": "200",
+   "start": 7.72,
+   "end": 7.96,
+   "line": 2
+  },
+  {
+   "word": "rupees",
+   "start": 7.96,
+   "end": 8.22,
+   "line": 2
+  },
+  {
+   "word": "note.",
+   "start": 8.22,
+   "end": 8.48,
+   "line": 2
+  },
+  {
+   "word": "He",
+   "start": 8.84,
+   "end": 9.18,
+   "line": 3
+  },
+  {
+   "word": "didn't",
+   "start": 9.18,
+   "end": 9.32,
+   "line": 3
+  },
+  {
+   "word": "have",
+   "start": 9.32,
+   "end": 9.32,
+   "line": 3
+  },
+  {
+   "word": "a",
+   "start": 9.32,
+   "end": 9.6,
+   "line": 3
+  },
+  {
+   "word": "small",
+   "start": 9.6,
+   "end": 9.6,
+   "line": 3
+  },
+  {
+   "word": "box,",
+   "start": 9.6,
+   "end": 9.78,
+   "line": 3
+  },
+  {
+   "word": "so",
+   "start": 9.84,
+   "end": 10.32,
+   "line": 3
+  },
+  {
+   "word": "Chacha",
+   "start": 10.32,
+   "end": 10.68,
+   "line": 3
+  },
+  {
+   "word": "took",
+   "start": 10.68,
+   "end": 10.86,
+   "line": 3
+  },
+  {
+   "word": "it",
+   "start": 10.86,
+   "end": 11.0,
+   "line": 3
+  },
+  {
+   "word": "from",
+   "start": 11.0,
+   "end": 11.0,
+   "line": 3
+  },
+  {
+   "word": "Pappu",
+   "start": 11.0,
+   "end": 11.36,
+   "line": 3
+  },
+  {
+   "word": "Paanwale",
+   "start": 11.36,
+   "end": 11.84,
+   "line": 3
+  },
+  {
+   "word": "and",
+   "start": 12.5,
+   "end": 12.8,
+   "line": 4
+  },
+  {
+   "word": "gave",
+   "start": 12.8,
+   "end": 13.34,
+   "line": 4
+  },
+  {
+   "word": "120",
+   "start": 13.34,
+   "end": 13.9,
+   "line": 4
+  },
+  {
+   "word": "rupees",
+   "start": 13.9,
+   "end": 14.54,
+   "line": 4
+  },
+  {
+   "word": "to",
+   "start": 14.54,
+   "end": 15.04,
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 15.04,
+   "end": 15.04,
+   "line": 4
+  },
+  {
+   "word": "stranger.",
+   "start": 15.04,
+   "end": 15.04,
+   "line": 4
+  },
+  {
+   "word": "Pappu",
+   "start": 15.54,
+   "end": 16.14,
+   "line": 5
+  },
+  {
+   "word": "came",
+   "start": 16.14,
+   "end": 16.36,
+   "line": 5
+  },
+  {
+   "word": "running",
+   "start": 16.36,
+   "end": 16.48,
+   "line": 5
+  },
+  {
+   "word": "in",
+   "start": 16.48,
+   "end": 16.64,
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 16.64,
+   "end": 16.64,
+   "line": 5
+  },
+  {
+   "word": "evening.",
+   "start": 16.64,
+   "end": 16.64,
+   "line": 5
+  },
+  {
+   "word": "Chacha,",
+   "start": 17.1,
+   "end": 17.38,
+   "line": 6
+  },
+  {
+   "word": "this",
+   "start": 17.82,
+   "end": 17.9,
+   "line": 6
+  },
+  {
+   "word": "note",
+   "start": 17.9,
+   "end": 18.08,
+   "line": 6
+  },
+  {
+   "word": "is",
+   "start": 18.08,
+   "end": 18.2,
+   "line": 6
+  },
+  {
+   "word": "fake.",
+   "start": 18.2,
+   "end": 18.38,
+   "line": 6
+  },
+  {
+   "word": "Chacha",
+   "start": 18.76,
+   "end": 19.06,
+   "line": 7
+  },
+  {
+   "word": "returned",
+   "start": 19.06,
+   "end": 19.2,
+   "line": 7
+  },
+  {
+   "word": "Pappu",
+   "start": 19.2,
+   "end": 19.62,
+   "line": 7
+  },
+  {
+   "word": "200",
+   "start": 19.62,
+   "end": 20.44,
+   "line": 7
+  },
+  {
+   "word": "real.",
+   "start": 20.44,
+   "end": 20.82,
+   "line": 7
+  },
+  {
+   "word": "So",
+   "start": 21.46,
+   "end": 21.64,
+   "line": 8
+  },
+  {
+   "word": "tell",
+   "start": 21.64,
+   "end": 21.84,
+   "line": 8
+  },
+  {
+   "word": "me,",
+   "start": 21.84,
+   "end": 22.12,
+   "line": 8
+  },
+  {
+   "word": "how",
+   "start": 22.22,
+   "end": 22.22,
+   "line": 8
+  },
+  {
+   "word": "much",
+   "start": 22.22,
+   "end": 22.22,
+   "line": 8
+  },
+  {
+   "word": "is",
+   "start": 22.22,
+   "end": 22.22,
+   "line": 8
+  },
+  {
+   "word": "Chacha's",
+   "start": 22.22,
+   "end": 22.62,
+   "line": 8
+  },
+  {
+   "word": "total",
+   "start": 22.62,
+   "end": 22.84,
+   "line": 8
+  },
+  {
+   "word": "loss?",
+   "start": 22.84,
+   "end": 23.1,
+   "line": 8
+  },
+  {
+   "word": "A.",
+   "start": 23.74,
+   "end": 23.9,
+   "line": 9
+  },
+  {
+   "word": "120.",
+   "start": 24.36,
+   "end": 24.38,
+   "line": 9
+  },
+  {
+   "word": "B.",
+   "start": 24.9,
+   "end": 25.16,
+   "line": 10
+  },
+  {
+   "word": "200.",
+   "start": 25.64,
+   "end": 25.74,
+   "line": 10
+  },
+  {
+   "word": "C.",
+   "start": 26.08,
+   "end": 26.32,
+   "line": 11
+  },
+  {
+   "word": "320.",
+   "start": 26.82,
+   "end": 26.82,
+   "line": 11
+  },
+  {
+   "word": "D.",
+   "start": 27.36,
+   "end": 27.68,
+   "line": 12
+  },
+  {
+   "word": "400.",
+   "start": 28.02,
+   "end": 28.28,
+   "line": 12
+  },
+  {
+   "word": "Write",
+   "start": 28.28,
+   "end": 28.62,
+   "line": 13
+  },
+  {
+   "word": "your",
+   "start": 28.62,
+   "end": 28.66,
+   "line": 13
+  },
+  {
+   "word": "answer",
+   "start": 28.66,
+   "end": 29.0,
+   "line": 13
+  },
+  {
+   "word": "in",
+   "start": 29.0,
+   "end": 29.24,
+   "line": 13
+  },
+  {
+   "word": "the",
+   "start": 29.24,
+   "end": 29.28,
+   "line": 13
+  },
+  {
+   "word": "comments.",
+   "start": 29.28,
+   "end": 29.58,
+   "line": 13
+  },
+  {
+   "word": "Answer",
+   "start": 30.06,
+   "end": 30.46,
+   "line": 14
+  },
+  {
+   "word": "in",
+   "start": 30.46,
+   "end": 30.88,
+   "line": 14
+  },
+  {
+   "word": "the",
+   "start": 30.88,
+   "end": 30.98,
+   "line": 14
+  },
+  {
+   "word": "next",
+   "start": 30.98,
+   "end": 31.1,
+   "line": 14
+  },
+  {
+   "word": "reel.",
+   "start": 31.1,
+   "end": 31.38,
+   "line": 14
+  },
+  {
+   "word": "For",
+   "start": 31.66,
+   "end": 31.76,
+   "line": 15
+  },
+  {
+   "word": "more",
+   "start": 31.76,
+   "end": 32.04,
+   "line": 15
+  },
+  {
+   "word": "such",
+   "start": 32.04,
+   "end": 32.04,
+   "line": 15
+  },
+  {
+   "word": "stories,",
+   "start": 32.04,
+   "end": 32.48,
+   "line": 15
+  },
+  {
+   "word": "follow",
+   "start": 33.06,
+   "end": 33.36,
+   "line": 15
+  },
+  {
+   "word": "us",
+   "start": 33.36,
+   "end": 33.7,
+   "line": 15
+  },
+  {
+   "word": "at",
+   "start": 33.7,
+   "end": 34.0,
+   "line": 15
+  },
+  {
+   "word": "MysteryTunes.",
+   "start": 34.0,
+   "end": 34.88,
+   "line": 15
+  }
+ ],
+ "lines": [
+  {
+   "text": "A fake note ruined the entire day of Gopal Chacha.",
+   "start": 0.0,
+   "end": 3.92
+  },
+  {
+   "text": "A stranger came in the morning, took 80 rupees of tea and samosa",
+   "start": 4.16,
+   "end": 7.1
+  },
+  {
+   "text": "and gave 200 rupees note.",
+   "start": 7.1,
+   "end": 8.48
+  },
+  {
+   "text": "He didn't have a small box, so Chacha took it from Pappu Paanwale",
+   "start": 8.84,
+   "end": 11.84
+  },
+  {
+   "text": "and gave 120 rupees to the stranger.",
+   "start": 12.56,
+   "end": 15.04
+  },
+  {
+   "text": "Pappu came running in the evening.",
+   "start": 15.54,
+   "end": 16.64
+  },
+  {
+   "text": "Chacha, this note is fake.",
+   "start": 17.1,
+   "end": 18.38
+  },
+  {
+   "text": "Chacha returned Pappu 200 real.",
+   "start": 18.76,
+   "end": 20.82
+  },
+  {
+   "text": "So tell me, how much is Chacha's total loss?",
+   "start": 21.46,
+   "end": 23.1
+  },
+  {
+   "text": "A. 120.",
+   "start": 23.74,
+   "end": 24.38
+  },
+  {
+   "text": "B. 200.",
+   "start": 24.9,
+   "end": 25.74
+  },
+  {
+   "text": "C. 320.",
+   "start": 26.08,
+   "end": 26.82
+  },
+  {
+   "text": "D. 400.",
+   "start": 27.36,
+   "end": 28.28
+  },
+  {
+   "text": "Write your answer in the comments.",
+   "start": 28.28,
+   "end": 29.58
+  },
+  {
+   "text": "Answer in the next reel.",
+   "start": 30.06,
+   "end": 31.38
+  },
+  {
+   "text": "For more such stories, follow us at MysteryTunes.",
+   "start": 31.66,
+   "end": 34.88
+  }
+ ]
+}
