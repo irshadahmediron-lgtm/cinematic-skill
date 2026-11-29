@@ -98,3 +98,6 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   verified: 22.7 s, 1080x1920, 30 fps, AAC 48 kHz; speech ~-18 dB vs gaps ~-29 dB (music ducks); lip-sync alternates
   open/wide on speech; -15.0 LUFS after finish (dynamic loudnorm lands ~1 LU low). Render time ~10+ min for 23 s
   (water displacement filter + big PNG layers).
+- `NakliNote`: fake-note loss riddle (idea from a Riddle Lantern reel; our own story). Gopal chacha, stranger, Pappu
+  paan-wala; Rs 80 goods, fake Rs 200 note, Rs 120 change. Answer **B) Rs 200**. Script in `src/videos/NakliNote/script.md`.
+  2D like ChaiPaheli. Status: waiting for voice (Jessica).
