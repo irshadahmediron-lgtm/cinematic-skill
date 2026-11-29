@@ -9,6 +9,7 @@
   },
   "private": true,
   "dependencies": {
+    "@fontsource/noto-sans-devanagari": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
     "@react-three/fiber": "^9.8.2",
     "@remotion/bundler": "4.0.547",
