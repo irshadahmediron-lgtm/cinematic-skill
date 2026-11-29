@@ -104,4 +104,8 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   New Person kinds "stranger" (dark coat, sunglasses, fedora) and "pappu" (green kurta, curly hair, paan-red lips),
   new items "note" and "samosa" (note text counter-flips when the character is flipped). Gags: NAKLI? stamp, rain cloud,
   moth from the empty galla, winged notes, Pappu running with dust, NAKLI stamp on a white patch.
-  Status (2026-11-29): Stage 1 done, sheet + draft sent; waiting for fixes or "go to final".
+  Re-staged (user asked for the background/look of the Riddle Lantern reel, keeping his own Viraj audio and our script):
+  `src/videos/NakliNote/shop.tsx` = our own front-view street stalls (GOPAL CHAI CORNER, PAPPU PAAN BHANDAR) with sign,
+  striped awning, marigold garland, product shelves, clock, counter (keeper behind it), road for customers, plus an
+  `Interior` set for close-ups (note slide, cash chest + moth, AAJ KA HISAAB ledger with A-D tiles + countdown, locked chest).
+  Status (2026-11-29): shop version Stage 1 done, sheet + draft sent; waiting for fixes or "go to final".

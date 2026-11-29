@@ -2,9 +2,10 @@ import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import { Chip, Grain, OUT, Outlined, SoftLight, Vignette } from "../../components/fx";
 import { FONT_FAMILY } from "../../fonts";
-import { Dust, QMarks, Sparkles, Steam } from "../ChaiPaheli/ChaiPaheli";
+import { Dust, QMarks, Sparkles } from "../ChaiPaheli/ChaiPaheli";
 import { handPos, Person, usePose } from "../ChaiPaheli/Person";
-import { Camera, Platform } from "../ChaiPaheli/worlds";
+import { Camera } from "../ChaiPaheli/worlds";
+import { Interior, Stall } from "./shop";
 import { CUTS, DURATION, F, SPEECH } from "./timing";
 
 const HANDLE = "@MYSTERY_TOONS_";
@@ -71,39 +72,19 @@ const Moth: React.FC<{ frame: number; at: number; x: number; y: number }> = ({ f
   );
 };
 
-const PaanStall: React.FC = () => (
-  <g>
-    <rect x={720} y={1040} width={340} height={260} rx={14} fill="#6E8B3D" stroke={OUT} strokeWidth={8} />
-    <rect x={710} y={900} width={360} height={100} rx={14} fill="#27AE60" stroke={OUT} strokeWidth={8} />
-    <text x={890} y={972} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={66} fill="#FFE44D" stroke={OUT} strokeWidth={8} paintOrder="stroke">
-      PAAN
-    </text>
-    {[0, 1, 2, 3].map((i) => (
-      <path key={i} d={`M ${760 + i * 72} 1040 q 26 -40 52 0 q -26 26 -52 0 Z`} fill="#3E8E41" stroke={OUT} strokeWidth={5} />
-    ))}
-  </g>
-);
-
 /* ---------------- shots ---------------- */
 
-const Shot: React.FC<{ cut: number; zoom?: [number, number]; pan?: [number, number]; dim?: number; red?: number; evening?: boolean; shakes?: number[]; children: React.ReactNode; over?: React.ReactNode }> = ({
+const Shot: React.FC<{ cut: number; zoom?: [number, number]; pan?: [number, number]; originY?: number; shakes?: number[]; children: React.ReactNode }> = ({
   cut,
   zoom = [1, 1.06],
   pan = [0, 0],
-  dim = 0,
-  red = 0,
-  evening,
+  originY = 1300,
   shakes = [],
   children,
-  over,
 }) => (
   <Sequence from={cut} durationInFrames={nextCut(cut) - cut}>
-    <Camera len={nextCut(cut) - cut} from={{ s: zoom[0], x: pan[0], y: 0 }} to={{ s: zoom[1], x: pan[1], y: -10 }} shakes={shakes} originY={1650}>
-      <Platform trainSpeed={0} trainStart={2800} dim={dim} red={red}>
-        {children}
-      </Platform>
-      {evening && <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(90,30,120,0.55), rgba(255,110,40,0.25))", mixBlendMode: "multiply" }} />}
-      {over}
+    <Camera len={nextCut(cut) - cut} from={{ s: zoom[0], x: pan[0], y: 0 }} to={{ s: zoom[1], x: pan[1], y: -10 }} shakes={shakes} originY={originY}>
+      {children}
     </Camera>
   </Sequence>
 );
@@ -113,6 +94,11 @@ const svg = (children: React.ReactNode) => (
     {children}
   </svg>
 );
+
+// keeper stands behind the counter (feet hidden), customers stand on the road
+const KEEP_Y = 1520;
+const KEEP_S = 1.25;
+const CUST_Y = 1880;
 
 /* 1 HOOK: Gopal holds the 200 note up to the light; NAKLI? stamp; rain cloud on "kharab" */
 const HookScene: React.FC = () => {
@@ -124,25 +110,30 @@ const HookScene: React.FC = () => {
     { f: F.kharab, pose: { armL: 150, bendL: 130, armR: 60, bendR: 20, head: 6, lookY: 0.4, lookX: 0, brow: 0 }, face: { mouth: "worried", eyes: "open", itemR: "note" } },
   ]);
   const stamp = spring({ frame: f - F.nakli - 4, fps: 30, config: { damping: 7, stiffness: 260 } });
-  const hand = handPos("oldGopal", pose, 1, 540, 1830, 1.2);
+  const hand = handPos("oldGopal", pose, 1, 540, KEEP_Y, KEEP_S);
   return (
-    <>
-      <Person kind="oldGopal" x={540} y={1830} scale={1.2} pose={pose} face={face} seed={1} />
-      {svg(
+    <Stall
+      frame={f}
+      keeper={
         <>
-          <circle cx={hand.x} cy={hand.y - 20} r={110 + Math.sin(f / 4) * 8} fill="#FFF6C8" opacity={0.25} />
-          {f >= F.nakli + 4 && f < F.kharab && (
-            <g transform={`translate(${hand.x - 20},${hand.y - 170}) scale(${3.4 - 1.9 * stamp}) rotate(-12)`} opacity={Math.min(1, stamp * 2)}>
-              <circle r={92} fill="none" stroke="#E0281E" strokeWidth={10} />
-              <text y={20} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={58} fill="#E0281E">
-                NAKLI?
-              </text>
-            </g>
+          <Person kind="oldGopal" x={540} y={KEEP_Y} scale={KEEP_S} pose={pose} face={face} seed={1} />
+          {svg(
+            <>
+              <circle cx={hand.x} cy={hand.y - 20} r={110 + Math.sin(f / 4) * 8} fill="#FFF6C8" opacity={0.3} />
+              {f >= F.nakli + 4 && f < F.kharab && (
+                <g transform={`translate(${hand.x - 10},${hand.y - 150}) scale(${3.0 - 1.7 * stamp}) rotate(-12)`} opacity={Math.min(1, stamp * 2)}>
+                  <circle r={92} fill="rgba(255,250,240,0.85)" stroke="#E0281E" strokeWidth={10} />
+                  <text y={20} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={58} fill="#E0281E">
+                    NAKLI?
+                  </text>
+                </g>
+              )}
+            </>,
           )}
-          <RainCloud x={540} y={820} frame={f} on={interpolate(f, [F.kharab, F.kharab + 8], [0, 1], clamp)} />
-        </>,
-      )}
-    </>
+        </>
+      }
+      customers={svg(<RainCloud x={540} y={720} frame={f} on={interpolate(f, [F.kharab, F.kharab + 8], [0, 1], clamp)} />)}
+    />
   );
 };
 
@@ -150,7 +141,7 @@ const HookScene: React.FC = () => {
 const StrangerScene: React.FC = () => {
   const f = useCurrentFrame();
   const o = CUTS.stranger;
-  const enter = interpolate(f, [F.ajnabi - o - 8, F.ajnabi - o + 18], [1250, 700], clamp);
+  const enter = interpolate(f, [F.ajnabi - o - 8, F.ajnabi - o + 18], [1250, 760], clamp);
   const g = usePose([
     { f: -5, pose: { armL: 20, armR: 40, bendR: 40, lookX: 0.8 }, face: { mouth: "smile", eyes: "open" } },
     { f: F.ajnabi - o, pose: { lookX: 1, brow: 8 }, face: { mouth: "o", eyes: "open" } },
@@ -167,50 +158,74 @@ const StrangerScene: React.FC = () => {
   const tiptoe = f < F.ajnabi - o + 18 ? Math.abs(Math.sin(f / 3)) * 18 : 0;
   const shifty = Math.sin(f / 6);
   return (
-    <>
-      <Person kind="oldGopal" x={330} y={1830} scale={1.0} pose={g.pose} face={g.face} seed={1} />
-      <Person kind="stranger" x={enter} y={1830} scale={1.0} pose={{ ...s.pose, jump: tiptoe, lookX: f < F.chai - o ? shifty : s.pose.lookX }} face={s.face} seed={4} flip />
-      <Steam x={120} y={990} />
-    </>
+    <Stall
+      frame={f}
+      keeper={<Person kind="oldGopal" x={380} y={KEEP_Y} scale={KEEP_S} pose={g.pose} face={g.face} seed={1} />}
+      customers={<Person kind="stranger" x={enter} y={CUST_Y} scale={1.05} pose={{ ...s.pose, jump: tiptoe, lookX: f < F.chai - o ? shifty : s.pose.lookX }} face={s.face} seed={4} flip />}
+    />
   );
 };
 
-/* 3 close-up: the 200 note changes hands */
+/* 3 close-up: the 200 note slides across the counter */
 const NoteScene: React.FC = () => {
   const f = useCurrentFrame();
   const o = CUTS.note;
   const slide = interpolate(f, [0, F.thama - o + 4], [1300, 540], clamp);
   const s = spring({ frame: f - (F.doSau - o), fps: 30, config: { damping: 9 } });
   return (
-    <>
-      <Person kind="oldGopal" x={250} y={1830} scale={1.0} pose={{ armL: 20, armR: 70, bendL: 10, bendR: 30, lean: 0, head: 6, jump: 0, squash: 1, lookX: 0.8, lookY: 0, brow: 8 }} face={{ mouth: "o", eyes: "wide" }} seed={1} />
-      {svg(<Note x={slide - 80} y={1000} s={1.3 + 0.2 * s} rot={-6 + Math.sin(f / 8) * 3} />)}
-    </>
+    <Interior frame={f}>
+      {svg(
+        <>
+          <Note x={slide} y={1120} s={1.6 + 0.2 * s} rot={-6 + Math.sin(f / 8) * 3} />
+          <g transform={`translate(${slide + 260},1180) rotate(-20)`}>
+            <rect x={-30} y={-20} width={260} height={70} rx={30} fill="#3D3D4F" stroke={OUT} strokeWidth={7} />
+            <circle cx={-30} cy={15} r={38} fill="#C68E63" stroke={OUT} strokeWidth={7} />
+          </g>
+        </>,
+      )}
+    </Interior>
   );
 };
 
-/* 4 the empty galla: a moth flies out */
+/* 4 the galla (cash chest) opens: empty, a moth flies out */
+const Chest: React.FC<{ x: number; y: number; open: number; lock?: number }> = ({ x, y, open, lock }) => (
+  <g transform={`translate(${x},${y})`}>
+    <rect x={-200} y={-120} width={400} height={170} rx={14} fill="#8B4513" stroke={OUT} strokeWidth={8} />
+    <rect x={-180} y={-100} width={360} height={110} rx={8} fill="#3b2412" opacity={open} />
+    <rect x={-200} y={-60} width={400} height={18} fill="#D4A017" stroke={OUT} strokeWidth={4} />
+    <g transform={`translate(0,-120) scale(1,${1 - 1.6 * open})`}>
+      <rect x={-200} y={-70} width={400} height={70} rx={14} fill="#A0522D" stroke={OUT} strokeWidth={8} />
+    </g>
+    <circle cx={0} cy={-30} r={14} fill="#D4A017" stroke={OUT} strokeWidth={5} />
+    {lock !== undefined && (
+      <g transform={`translate(0,${-20 + lock})`}>
+        <path d="M -38 -10 V -50 A 38 38 0 0 1 38 -50 V -10" fill="none" stroke={OUT} strokeWidth={26} />
+        <path d="M -38 -10 V -50 A 38 38 0 0 1 38 -50 V -10" fill="none" stroke="#bbb" strokeWidth={12} />
+        <rect x={-55} y={-14} width={110} height={90} rx={14} fill="#F1C40F" stroke={OUT} strokeWidth={8} />
+      </g>
+    )}
+  </g>
+);
+
 const GallaScene: React.FC = () => {
   const f = useCurrentFrame();
   const o = CUTS.galla;
-  const open = interpolate(f, [4, 14], [0, 1], clamp);
+  const open = interpolate(f, [4, 16], [0, 1], clamp);
   const g = usePose([
-    { f: -5, pose: { armL: 60, bendL: 30, armR: 60, bendR: 30, lookY: 0.8, head: 10 }, face: { mouth: "flat", eyes: "open" } },
+    { f: -5, pose: { armL: 60, bendL: 30, armR: 80, bendR: 30, lookX: 1, lookY: 0.6, head: 8 }, face: { mouth: "flat", eyes: "open" } },
     { f: F.chhuttaNahi - o, pose: { armL: 150, bendL: 140, armR: 150, bendR: 140, jump: 30, brow: 16, lookY: -0.6, head: 0 }, face: { mouth: "o", eyes: "wide" } },
     { f: F.chhuttaNahi - o + 8, pose: { jump: 0 } },
   ]);
   return (
-    <>
-      <Person kind="oldGopal" x={540} y={1830} scale={1.15} pose={g.pose} face={g.face} seed={1} />
+    <Interior frame={f}>
+      <Person kind="oldGopal" x={280} y={1560} scale={1.15} pose={g.pose} face={g.face} seed={1} />
       {svg(
-        <g>
-          <rect x={300} y={1450 + 60 * open} width={480} height={170} rx={12} fill="#8B4513" stroke={OUT} strokeWidth={8} />
-          <rect x={330} y={1470 + 60 * open} width={420} height={110} rx={8} fill="#3b2412" />
-          <circle cx={540} cy={1620 + 60 * open} r={14} fill="#D4A017" stroke={OUT} strokeWidth={5} />
-          <Moth frame={f} at={F.chhuttaNahi - o - 4} x={520} y={1500} />
-        </g>,
+        <>
+          <Chest x={700} y={1330} open={open} />
+          <Moth frame={f} at={F.chhuttaNahi - o - 4} x={700} y={1250} />
+        </>,
       )}
-    </>
+    </Interior>
   );
 };
 
@@ -225,12 +240,17 @@ const PappuScene: React.FC = () => {
   ]);
   const chew = Math.sin(f / 3) * 4;
   return (
-    <>
-      {svg(<PaanStall />)}
-      <Person kind="pappu" x={820} y={1700} scale={0.95} pose={{ ...p.pose, head: p.pose.head + chew * 0.4 }} face={p.face} seed={6} flip />
-      <Person kind="oldGopal" x={380} y={1830} scale={1.0} pose={g.pose} face={g.face} seed={1} />
-      <Sparkles at={F.chhutta - o + 4} x={620} y={1250} n={8} />
-    </>
+    <Stall
+      kind="paan"
+      frame={f}
+      keeper={<Person kind="pappu" x={640} y={KEEP_Y} scale={KEEP_S} pose={{ ...p.pose, head: p.pose.head + chew * 0.4 }} face={p.face} seed={6} flip />}
+      customers={
+        <>
+          <Person kind="oldGopal" x={300} y={CUST_Y} scale={1.05} pose={g.pose} face={g.face} seed={1} />
+          <Sparkles at={F.chhutta - o + 4} x={760} y={1160} n={8} />
+        </>
+      }
+    />
   );
 };
 
@@ -243,23 +263,38 @@ const WapasScene: React.FC = () => {
     { f: -5, pose: { armR: 95, bendR: 10, lookX: 1 }, face: { mouth: "smile", eyes: "open" } },
     { f: fly + 20, pose: { armR: 20, armL: 20, head: 6, brow: 6 }, face: { mouth: "worried" } },
   ]);
-  const walk = interpolate(f, [fly + 20, fly + 60], [700, 1250], clamp);
+  const walk = interpolate(f, [fly + 20, fly + 60], [760, 1250], clamp);
+  const hand = handPos("oldGopal", g.pose, 1, 380, KEEP_Y, KEEP_S);
   return (
-    <>
-      <Person kind="oldGopal" x={300} y={1830} scale={1.0} pose={g.pose} face={g.face} seed={1} />
-      <Person kind="stranger" x={walk} y={1830} scale={1.0} pose={{ armL: 60, armR: 70, bendL: 30, bendR: 30, lean: 0, head: -6, jump: f > fly + 20 ? Math.abs(Math.sin(f / 3)) * 10 : 0, squash: 1, lookX: -1, lookY: 0, brow: 0 }} face={{ mouth: "grin", eyes: "open", itemL: "glass", itemR: "samosa" }} seed={4} flip />
-      {svg(
+    <Stall
+      frame={f}
+      keeper={<Person kind="oldGopal" x={380} y={KEEP_Y} scale={KEEP_S} pose={g.pose} face={g.face} seed={1} />}
+      customers={
         <>
-          {[0, 1, 2].map((i) => {
-            const d = f - fly - i * 4;
-            if (d < 0) return null;
-            const x = interpolate(d, [0, 26], [430, 680 + i * 30], clamp);
-            const y = interpolate(d, [0, 13, 26], [1300, 1050 - i * 40, 1250], clamp);
-            return d < 30 ? <Note key={i} x={x} y={y} s={0.55} rot={Math.sin(d / 3) * 15} wings frame={f} /> : null;
-          })}
-        </>,
-      )}
-    </>
+          <Person
+            kind="stranger"
+            x={walk}
+            y={CUST_Y}
+            scale={1.05}
+            pose={{ armL: 60, armR: 70, bendL: 30, bendR: 30, lean: 0, head: -6, jump: f > fly + 20 ? Math.abs(Math.sin(f / 3)) * 10 : 0, squash: 1, lookX: -1, lookY: 0, brow: 0 }}
+            face={{ mouth: "grin", eyes: "open", itemL: "glass", itemR: "samosa" }}
+            seed={4}
+            flip
+          />
+          {svg(
+            <>
+              {[0, 1, 2].map((i) => {
+                const d = f - fly - i * 4;
+                if (d < 0 || d >= 30) return null;
+                const x = interpolate(d, [0, 26], [hand.x, 700 + i * 30], clamp);
+                const y = interpolate(d, [0, 13, 26], [hand.y, 1050 - i * 40, 1300], clamp);
+                return <Note key={i} x={x} y={y} s={0.55} rot={Math.sin(d / 3) * 15} wings frame={f} />;
+              })}
+            </>,
+          )}
+        </>
+      }
+    />
   );
 };
 
@@ -267,7 +302,7 @@ const WapasScene: React.FC = () => {
 const ShaamScene: React.FC = () => {
   const f = useCurrentFrame();
   const o = CUTS.shaam;
-  const run = interpolate(f, [F.pappu2 - o - 4, F.pappu2 - o + 22], [1300, 690], clamp);
+  const run = interpolate(f, [F.pappu2 - o - 4, F.pappu2 - o + 22], [1300, 760], clamp);
   const stampAt = F.nakliHai - o;
   const fake = spring({ frame: f - stampAt, fps: 30, config: { damping: 8, stiffness: 260 } });
   const g = usePose([
@@ -282,12 +317,18 @@ const ShaamScene: React.FC = () => {
     { f: F.pappu2 - o + 22, pose: { lean: 0, armL: 120, bendL: 20 }, face: { itemL: "note", mouth: "open" } },
   ]);
   return (
-    <>
-      <Person kind="oldGopal" x={330} y={1830} scale={1.0} pose={g.pose} face={g.face} seed={1} />
-      <Person kind="pappu" x={run} y={1830} scale={0.95} pose={{ ...p.pose, jump: f < F.pappu2 - o + 22 ? Math.abs(Math.sin(f / 2.5)) * 30 : 0 }} face={p.face} seed={6} flip />
-      <Dust at={F.pappu2 - o + 22} x={700} y={1825} />
-      {f >= stampAt - 2 && svg(<Note x={560} y={980} s={1.5} rot={-4} fake={fake} />)}
-    </>
+    <Stall
+      frame={f}
+      evening
+      keeper={<Person kind="oldGopal" x={360} y={KEEP_Y} scale={KEEP_S} pose={g.pose} face={g.face} seed={1} />}
+      customers={
+        <>
+          <Person kind="pappu" x={run} y={CUST_Y} scale={1.0} pose={{ ...p.pose, jump: f < F.pappu2 - o + 22 ? Math.abs(Math.sin(f / 2.5)) * 30 : 0 }} face={p.face} seed={6} flip />
+          <Dust at={F.pappu2 - o + 22} x={780} y={CUST_Y - 5} />
+          {f >= stampAt - 2 && svg(<Note x={640} y={830} s={1.4} rot={-4} fake={fake} />)}
+        </>
+      }
+    />
   );
 };
 
@@ -300,24 +341,50 @@ const PappuKoScene: React.FC = () => {
     { f: -5, pose: { armR: 90, bendR: 10, lookX: 1, head: 8, brow: 8 }, face: { mouth: "worried", eyes: "open", itemR: "note" } },
     { f: give + 6, pose: { armR: 20, head: 12 }, face: { eyes: "closed", itemR: null } },
   ]);
-  const nx = interpolate(f, [give, give + 14], [440, 640], clamp);
+  const hand = handPos("oldGopal", g.pose, 1, 360, KEEP_Y, KEEP_S);
+  const nx = interpolate(f, [give, give + 14], [hand.x, 690], clamp);
   return (
-    <>
-      <Person kind="oldGopal" x={300} y={1830} scale={1.0} pose={g.pose} face={g.face} seed={1} />
-      <Person kind="pappu" x={700} y={1830} scale={0.95} pose={{ armL: f > give + 14 ? 100 : 30, armR: 20, bendL: 20, bendR: 10, lean: 0, head: 0, jump: 0, squash: 1, lookX: -1, lookY: 0, brow: 0 }} face={{ mouth: "grin", eyes: f > give + 14 ? "happy" : "open", itemL: f > give + 14 ? "note" : null }} seed={6} flip />
-      {svg(
+    <Stall
+      frame={f}
+      evening
+      keeper={
         <>
-          {f >= give && f < give + 15 && <Note x={nx} y={1250} s={0.55} rot={Math.sin(f) * 8} />}
-          <RainCloud x={300} y={1080} frame={f} on={interpolate(f, [give + 6, give + 14], [0, 1], clamp)} />
+          <Person kind="oldGopal" x={360} y={KEEP_Y} scale={KEEP_S} pose={g.pose} face={g.face} seed={1} />
           {f > give + 6 &&
-            [0, 1].map((i) => <path key={i} d={`M ${270 + i * 60} ${1440} q -6 ${30 + ((f + i * 7) % 20)} 0 ${40 + ((f + i * 7) % 20)}`} stroke="#5DADE2" strokeWidth={10} fill="none" strokeLinecap="round" />)}
-        </>,
-      )}
-    </>
+            svg(
+              <>
+                {[0, 1].map((i) => (
+                  <path key={i} d={`M ${310 + i * 100} ${1200} q -6 ${30 + ((f + i * 7) % 20)} 0 ${40 + ((f + i * 7) % 20)}`} stroke="#5DADE2" strokeWidth={10} fill="none" strokeLinecap="round" />
+                ))}
+              </>,
+            )}
+        </>
+      }
+      customers={
+        <>
+          <Person
+            kind="pappu"
+            x={760}
+            y={CUST_Y}
+            scale={1.0}
+            pose={{ armL: f > give + 14 ? 100 : 30, armR: 20, bendL: 20, bendR: 10, lean: 0, head: 0, jump: 0, squash: 1, lookX: -1, lookY: 0, brow: 0 }}
+            face={{ mouth: "grin", eyes: f > give + 14 ? "happy" : "open", itemL: f > give + 14 ? "note" : null }}
+            seed={6}
+            flip
+          />
+          {svg(
+            <>
+              {f >= give && f < give + 15 && <Note x={nx} y={interpolate(f, [give, give + 14], [hand.y, 1350], clamp)} s={0.55} rot={Math.sin(f) * 8} />}
+              <RainCloud x={360} y={760} frame={f} on={interpolate(f, [give + 6, give + 14], [0, 1], clamp)} />
+            </>,
+          )}
+        </>
+      }
+    />
   );
 };
 
-/* 9 FINAL BODY: tiles */
+/* 9 FINAL BODY: "AAJ KA HISAAB" ledger with the A-D tiles and a countdown */
 const OPTS = [
   { l: "A", v: "120", c: "#3498DB", at: F.optA },
   { l: "B", v: "200", c: "#9B59B6", at: F.optB },
@@ -327,59 +394,98 @@ const OPTS = [
 
 const TilesScene: React.FC = () => {
   const o = CUTS.tiles;
-  const look = [[-0.8, -1], [0.8, -1], [-0.8, -0.4], [0.8, -0.4]];
+  const f = useCurrentFrame();
+  const look = [[-0.8, 1], [0.8, 1], [-0.8, 1], [0.8, 1]];
   const { pose, face } = usePose([
-    { f: -5, pose: { armR: 25, bendR: 140, armL: 15, lookY: -1 }, face: { mouth: "flat", eyes: "open" } },
+    { f: -5, pose: { armR: 40, bendR: 90, armL: 15, lookY: 0.6 }, face: { mouth: "flat", eyes: "open" } },
     ...OPTS.map((op, i) => ({ f: op.at - o, pose: { lookX: look[i][0], lookY: look[i][1], head: look[i][0] * -8 } })),
   ]);
   return (
-    <>
-      <Person kind="oldGopal" x={540} y={1800} scale={0.95} pose={pose} face={face} seed={1} />
-      <QMarks at={F.nuksaan - o} x={540} y={1180} />
-    </>
+    <Interior frame={f} dim={0.15}>
+      <Person kind="oldGopal" x={540} y={1180} scale={1.0} pose={pose} face={face} seed={1} />
+      <QMarks at={F.nuksaan - o} x={540} y={560} />
+    </Interior>
   );
 };
 
-const Tiles: React.FC = () => {
+const Ledger: React.FC = () => {
   const f = useCurrentFrame();
   if (f < CUTS.tiles || f >= CUTS.comment) return null;
+  const local = f - CUTS.tiles;
+  const card = spring({ frame: local, fps: 30, config: { damping: 11 } });
   const focus = OPTS.reduce((acc, op, i) => (f >= op.at ? i : acc), -1);
+  const rows: [string, string][] = [
+    ["CHAI + SAMOSA", "80"],
+    ["AJNABI KO WAPAS", "120"],
+    ["PAPPU KO ASLI", "200"],
+  ];
+  const total = CUTS.comment - CUTS.tiles;
+  const left = Math.max(0, Math.ceil((total - local) / 30));
+  const sweep = Math.min(1, local / total);
   return (
     <>
-      {OPTS.map((op, i) => {
-        if (f < op.at) return null;
-        const s = spring({ frame: f - op.at, fps: 30, config: { damping: 9, stiffness: 210 } });
-        const x = i % 2 === 0 ? 300 : 740;
-        const y = i < 2 ? 700 : 920;
-        return (
-          <div
-            key={op.l}
-            style={{
-              position: "absolute",
-              left: x - 200,
-              top: y - 95 + Math.sin(f / 10 + i) * 5,
-              width: 400,
-              height: 190,
-              background: "#fff8e7",
-              border: `8px solid ${OUT}`,
-              borderRadius: 30,
-              boxShadow: `0 12px 0 ${OUT}${focus === i ? ", 0 0 40px #FFE44D" : ""}`,
-              display: "flex",
-              alignItems: "center",
-              gap: 22,
-              padding: "0 24px",
-              transform: `scale(${s * (focus === i ? 1.05 : 1)})`,
-            }}
-          >
-            <div style={{ width: 116, height: 116, borderRadius: "50%", background: op.c, border: `7px solid ${OUT}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Outlined size={72} color="#fff" stroke={10}>
-                {op.l}
-              </Outlined>
-            </div>
-            <span style={{ fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 96, color: OUT }}>{op.v}</span>
+      {/* countdown */}
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <g transform="translate(900,640)">
+          <circle r={70} fill="#fffaf0" stroke={OUT} strokeWidth={8} />
+          <path d={`M 0 0 L 0 -62 A 62 62 0 ${sweep > 0.5 ? 1 : 0} 1 ${62 * Math.sin(sweep * 2 * Math.PI)} ${-62 * Math.cos(sweep * 2 * Math.PI)} Z`} fill="#E74C3C" opacity={0.85} />
+          <text y={18} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={52} fill={OUT}>
+            {left}
+          </text>
+        </g>
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          left: 90,
+          top: 930,
+          width: 900,
+          padding: "26px 34px 30px",
+          background: "repeating-linear-gradient(180deg, #fffdf5 0px, #fffdf5 46px, #d9e6f2 47px, #fffdf5 48px)",
+          border: `8px solid ${OUT}`,
+          borderRadius: 26,
+          boxShadow: `0 14px 0 ${OUT}`,
+          transform: `scale(${card})`,
+          transformOrigin: "50% 0%",
+        }}
+      >
+        <div style={{ textAlign: "center", fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 46, color: "#C0392B", marginBottom: 10 }}>AAJ KA HISAAB</div>
+        {rows.map(([k, v], i) => (
+          <div key={k} style={{ display: "flex", justifyContent: "space-between", fontFamily: FONT_FAMILY, fontWeight: 700, fontSize: 40, color: OUT, opacity: local > 6 + i * 6 ? 1 : 0 }}>
+            <span>{k}</span>
+            <span>{v} RS</span>
           </div>
-        );
-      })}
+        ))}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18, marginTop: 22 }}>
+          {OPTS.map((op, i) => {
+            const s = f >= op.at ? spring({ frame: f - op.at, fps: 30, config: { damping: 9, stiffness: 210 } }) : 0;
+            return (
+              <div
+                key={op.l}
+                style={{
+                  height: 120,
+                  background: "#fff",
+                  border: `7px solid ${OUT}`,
+                  borderRadius: 24,
+                  boxShadow: `0 8px 0 ${OUT}${focus === i ? ", 0 0 34px #FFE44D" : ""}`,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 18,
+                  padding: "0 20px",
+                  transform: `scale(${s * (focus === i ? 1.05 : 1)})`,
+                }}
+              >
+                <div style={{ width: 80, height: 80, borderRadius: "50%", background: op.c, border: `6px solid ${OUT}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Outlined size={50} color="#fff" stroke={8}>
+                    {op.l}
+                  </Outlined>
+                </div>
+                <span style={{ fontFamily: FONT_FAMILY, fontWeight: 800, fontSize: 72, color: OUT }}>{op.v}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 };
@@ -387,13 +493,17 @@ const Tiles: React.FC = () => {
 /* 10 comment card, 11 answer locked, 12 follow */
 const CommentScene: React.FC = () => {
   const f = useCurrentFrame();
-  const { pose, face } = usePose([{ f: -5, pose: { armL: 150, bendL: 20, lookY: -1, head: -5 }, face: { mouth: "grin", eyes: "open" } }, { f: F.comment - CUTS.comment, pose: { armL: 165, bendL: 0, jump: 25 }, face: { mouth: "open", eyes: "happy" } }, { f: F.comment - CUTS.comment + 8, pose: { jump: 0 } }]);
+  const { pose, face } = usePose([
+    { f: -5, pose: { armL: 150, bendL: 20, lookY: -1, head: -5 }, face: { mouth: "grin", eyes: "open" } },
+    { f: F.comment - CUTS.comment, pose: { armL: 165, bendL: 0, jump: 25 }, face: { mouth: "open", eyes: "happy" } },
+    { f: F.comment - CUTS.comment + 8, pose: { jump: 0 } },
+  ]);
   const card = spring({ frame: f, fps: 30, config: { damping: 10 } });
   return (
-    <>
-      <Person kind="oldGopal" x={330} y={1800} scale={1.05} pose={pose} face={face} seed={1} />
+    <Interior frame={f}>
+      <Person kind="oldGopal" x={300} y={1560} scale={1.15} pose={pose} face={face} seed={1} />
       {svg(
-        <g transform={`translate(540,800) scale(${card})`}>
+        <g transform={`translate(560,700) scale(${card})`}>
           <path d="M -380 -170 H 380 V 120 H -150 L -230 200 V 120 H -380 Z" fill="#fff" stroke={OUT} strokeWidth={10} strokeLinejoin="round" />
           {OPTS.map((op, i) => (
             <g key={op.l} transform={`translate(${-255 + i * 170},-25)`}>
@@ -405,7 +515,7 @@ const CommentScene: React.FC = () => {
           ))}
         </g>,
       )}
-    </>
+    </Interior>
   );
 };
 
@@ -414,30 +524,24 @@ const AnswerScene: React.FC = () => {
   const lockT = f - (F.nextReel - CUTS.answer);
   const lockY = lockT < 0 ? -900 : lockT < 9 ? -900 * (1 - (lockT / 9) ** 2) : lockT < 15 ? -40 * Math.sin((Math.PI * (lockT - 9)) / 6) : 0;
   return (
-    <>
-      <Person kind="oldGopal" x={300} y={1800} scale={1.05} pose={{ armL: 15, armR: -40, bendL: 10, bendR: 138, lean: 0, head: -4, jump: 0, squash: 1, lookX: 0.6, lookY: 0, brow: 0 }} face={{ mouth: "shh", eyes: f % 40 < 8 ? "happy" : "open" }} seed={1} />
-      {svg(
-        <g transform="translate(700,1240)">
-          <rect x={-170} y={-60} width={340} height={230} rx={22} fill="#8B4513" stroke={OUT} strokeWidth={9} />
-          <rect x={-185} y={-120} width={370} height={90} rx={22} fill="#A0522D" stroke={OUT} strokeWidth={9} />
-          <text x={0} y={140} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={110} fill="#FFE44D" stroke={OUT} strokeWidth={10} paintOrder="stroke">
-            ?
-          </text>
-          <g transform={`translate(0,${lockY - 40})`}>
-            <path d="M -38 -10 V -50 A 38 38 0 0 1 38 -50 V -10" fill="none" stroke={OUT} strokeWidth={26} />
-            <path d="M -38 -10 V -50 A 38 38 0 0 1 38 -50 V -10" fill="none" stroke="#bbb" strokeWidth={12} />
-            <rect x={-55} y={-14} width={110} height={90} rx={14} fill="#F1C40F" stroke={OUT} strokeWidth={8} />
-          </g>
-        </g>,
-      )}
-    </>
+    <Interior frame={f} dim={0.35}>
+      <Person kind="oldGopal" x={280} y={1560} scale={1.15} pose={{ armL: 15, armR: -40, bendL: 10, bendR: 138, lean: 0, head: -4, jump: 0, squash: 1, lookX: 0.6, lookY: 0, brow: 0 }} face={{ mouth: "shh", eyes: f % 40 < 8 ? "happy" : "open" }} seed={1} />
+      {svg(<Chest x={700} y={1330} open={0} lock={lockY} />)}
+    </Interior>
   );
 };
 
 const FollowScene: React.FC = () => {
   const f = useCurrentFrame();
   const wave = Math.sin(f / 4) * 18;
-  return <Person kind="oldGopal" x={540} y={1800} scale={1.05} pose={{ armL: 150 + wave * 0.3, armR: 30, bendL: 20 + wave, bendR: 60, lean: 0, head: -4, jump: 0, squash: 1, lookX: 0, lookY: 0, brow: 0 }} face={{ mouth: "grin", eyes: "happy", itemR: "glass" }} seed={1} />;
+  return (
+    <Stall
+      frame={f}
+      keeper={
+        <Person kind="oldGopal" x={540} y={KEEP_Y} scale={KEEP_S} pose={{ armL: 150 + wave * 0.3, armR: 30, bendL: 20 + wave, bendR: 60, lean: 0, head: -4, jump: 0, squash: 1, lookX: 0, lookY: 0, brow: 0 }} face={{ mouth: "grin", eyes: "happy", itemR: "glass" }} seed={1} />
+      }
+    />
+  );
 };
 
 const FollowButton: React.FC = () => {
@@ -449,10 +553,10 @@ const FollowButton: React.FC = () => {
   const pressed = local >= tap && local < tap + 5;
   const done = local >= tap + 3;
   const cx = interpolate(local, [0, tap - 4, tap, tap + 14, tap + 30], [980, 620, 610, 650, 1100], { extrapolateRight: "clamp" });
-  const cy = interpolate(local, [0, tap - 4, tap, tap + 14, tap + 30], [1500, 900, 890, 920, 1500], { extrapolateRight: "clamp" });
+  const cy = interpolate(local, [0, tap - 4, tap, tap + 14, tap + 30], [1500, 920, 910, 940, 1500], { extrapolateRight: "clamp" });
   return (
     <>
-      <div style={{ position: "absolute", left: 540, top: 880, transform: `translate(-50%,-50%) scale(${btn * (pressed ? 0.88 : 1)}, ${btn * (pressed ? 0.82 : 1)})` }}>
+      <div style={{ position: "absolute", left: 540, top: 900, transform: `translate(-50%,-50%) scale(${btn * (pressed ? 0.88 : 1)}, ${btn * (pressed ? 0.82 : 1)})` }}>
         <div style={{ background: done ? "#27AE60" : "#E74C3C", border: `9px solid ${OUT}`, borderRadius: 80, padding: "20px 60px 26px", boxShadow: `0 ${pressed ? 4 : 14}px 0 ${OUT}` }}>
           <Outlined size={84} color="#fff" stroke={0} style={{ textShadow: "none" }}>
             {done ? "FOLLOWING" : "FOLLOW"}
@@ -536,37 +640,37 @@ const Sounds: React.FC = () => (
 
 export const NakliNote: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
-    <Shot cut={CUTS.hook} zoom={[1.15, 1.25]} shakes={[F.nakli + 4]}>
+    <Shot cut={CUTS.hook} zoom={[1.05, 1.15]} originY={1150} shakes={[F.nakli + 4]}>
       <HookScene />
     </Shot>
-    <Shot cut={CUTS.stranger} zoom={[1.18, 1.25]}>
+    <Shot cut={CUTS.stranger} zoom={[1.0, 1.06]}>
       <StrangerScene />
     </Shot>
-    <Shot cut={CUTS.note} zoom={[1.2, 1.3]} pan={[40, 60]}>
+    <Shot cut={CUTS.note} zoom={[1.0, 1.08]} originY={1100}>
       <NoteScene />
     </Shot>
-    <Shot cut={CUTS.galla} zoom={[1.15, 1.22]} shakes={[F.chhuttaNahi - CUTS.galla]}>
+    <Shot cut={CUTS.galla} zoom={[1.0, 1.08]} originY={1200} shakes={[F.chhuttaNahi - CUTS.galla]}>
       <GallaScene />
     </Shot>
-    <Shot cut={CUTS.pappu} zoom={[1.15, 1.22]} pan={[-40, -60]}>
+    <Shot cut={CUTS.pappu} zoom={[1.0, 1.06]}>
       <PappuScene />
     </Shot>
-    <Shot cut={CUTS.wapas} zoom={[1.18, 1.24]}>
+    <Shot cut={CUTS.wapas} zoom={[1.0, 1.05]}>
       <WapasScene />
     </Shot>
-    <Shot cut={CUTS.shaam} zoom={[1.15, 1.25]} evening shakes={[F.nakliHai - CUTS.shaam]}>
+    <Shot cut={CUTS.shaam} zoom={[1.0, 1.1]} shakes={[F.nakliHai - CUTS.shaam]}>
       <ShaamScene />
     </Shot>
-    <Shot cut={CUTS.pappuKo} zoom={[1.22, 1.3]} evening dim={0.15}>
+    <Shot cut={CUTS.pappuKo} zoom={[1.05, 1.12]} originY={1200}>
       <PappuKoScene />
     </Shot>
-    <Shot cut={CUTS.tiles} dim={0.45}>
+    <Shot cut={CUTS.tiles} zoom={[1.0, 1.0]}>
       <TilesScene />
     </Shot>
-    <Shot cut={CUTS.comment} dim={0.15}>
+    <Shot cut={CUTS.comment}>
       <CommentScene />
     </Shot>
-    <Shot cut={CUTS.answer} zoom={[1.15, 1.0]} dim={0.5} shakes={[0, F.nextReel - CUTS.answer + 9]}>
+    <Shot cut={CUTS.answer} zoom={[1.12, 1.0]} shakes={[0, F.nextReel - CUTS.answer + 9]}>
       <AnswerScene />
     </Shot>
     <Shot cut={CUTS.follow}>
@@ -577,28 +681,28 @@ export const NakliNote: React.FC = () => (
     <Grain />
 
     {/* HOOK: number + stakes from frame 0 */}
-    <Chip at={-12} until={CUTS.stranger - 1} x={520} y={250} text="200 KA NAKLI NOTE!" bg="#E74C3C" color="#fff" size={76} />
-    <Chip at={F.kharab} until={CUTS.stranger - 1} x={520} y={400} text="POORA DIN KHARAB" bg="#FFE44D" size={66} rotate={2} />
+    <Chip at={-12} until={CUTS.stranger - 1} x={520} y={230} text="200 KA NAKLI NOTE!" bg="#E74C3C" color="#fff" size={76} />
+    <Chip at={F.kharab} until={CUTS.stranger - 1} x={520} y={380} text="POORA DIN KHARAB" bg="#FFE44D" size={66} rotate={2} />
     {/* BODY */}
-    <Chip at={F.ajnabi} until={F.assi - 1} x={520} y={270} text="AJNABI AAYA" bg="#34495E" color="#fff" size={80} />
-    <Chip at={F.assi} until={CUTS.note - 1} x={520} y={270} text="CHAI + SAMOSA = 80 RS" bg="#FFE44D" size={62} />
-    <Chip at={F.doSau} until={CUTS.galla - 1} x={520} y={300} text="NOTE: 200 RS" bg="#F4B740" size={84} />
-    <Chip at={F.chhuttaNahi} until={CUTS.pappu - 1} x={520} y={270} text="CHHUTTA NAHI!" bg="#E74C3C" color="#fff" size={84} rotate={-3} slam />
-    <Chip at={F.pappu} until={F.chhutta - 1} x={520} y={270} text="PAPPU PAAN-WALA" bg="#27AE60" color="#fff" size={72} />
-    <Chip at={F.chhutta} until={CUTS.wapas - 1} x={520} y={270} text="PAPPU SE CHHUTTA" bg="#27AE60" color="#fff" size={70} />
-    <Chip at={F.ekSauBees} until={CUTS.shaam - 1} x={520} y={270} text="WAPAS: 120 RS" bg="#5DADE2" color="#fff" size={84} />
+    <Chip at={F.ajnabi} until={F.assi - 1} x={520} y={260} text="AJNABI AAYA" bg="#34495E" color="#fff" size={80} />
+    <Chip at={F.assi} until={CUTS.note - 1} x={520} y={260} text="CHAI + SAMOSA = 80 RS" bg="#FFE44D" size={62} />
+    <Chip at={F.doSau} until={CUTS.galla - 1} x={520} y={260} text="NOTE: 200 RS" bg="#F4B740" size={84} />
+    <Chip at={F.chhuttaNahi} until={CUTS.pappu - 1} x={520} y={260} text="CHHUTTA NAHI!" bg="#E74C3C" color="#fff" size={84} rotate={-3} slam />
+    <Chip at={F.pappu} until={F.chhutta - 1} x={520} y={260} text="PAPPU PAAN-WALA" bg="#27AE60" color="#fff" size={72} />
+    <Chip at={F.chhutta} until={CUTS.wapas - 1} x={520} y={260} text="PAPPU SE CHHUTTA" bg="#27AE60" color="#fff" size={70} />
+    <Chip at={F.ekSauBees} until={CUTS.shaam - 1} x={520} y={260} text="WAPAS: 120 RS" bg="#5DADE2" color="#fff" size={84} />
     {/* RE-HOOK */}
-    <Chip at={F.shaam} until={F.nakliHai - 1} x={520} y={270} text="SHAAM KO..." bg="#9B59B6" color="#fff" size={84} />
-    <Chip at={F.nakliHai} until={CUTS.pappuKo - 1} x={520} y={270} text="NOTE NAKLI HAI!" bg="#E74C3C" color="#fff" size={84} rotate={-4} slam />
-    <Chip at={F.doSauAsli} until={CUTS.tiles - 1} x={520} y={270} text="PAPPU KO 200 RS" bg="#27AE60" color="#fff" size={74} />
+    <Chip at={F.shaam} until={F.nakliHai - 1} x={520} y={260} text="SHAAM KO..." bg="#9B59B6" color="#fff" size={84} />
+    <Chip at={F.nakliHai} until={CUTS.pappuKo - 1} x={520} y={260} text="NOTE NAKLI HAI!" bg="#E74C3C" color="#fff" size={84} rotate={-4} slam />
+    <Chip at={F.doSauAsli} until={CUTS.tiles - 1} x={520} y={260} text="PAPPU KO 200 RS" bg="#27AE60" color="#fff" size={74} />
     {/* FINAL BODY */}
-    <Chip at={F.batao} until={CUTS.comment - 1} x={520} y={430} text="KUL NUKSAAN?" bg="#FFE44D" size={88} rotate={-2} slam />
-    <Tiles />
+    <Chip at={F.batao} until={CUTS.comment - 1} x={520} y={230} text="KUL NUKSAAN?" bg="#FFE44D" size={88} rotate={-2} slam />
+    <Ledger />
     {/* CLIFFHANGER */}
-    <Chip at={F.apnaJawab} until={CUTS.answer - 1} x={520} y={330} text="COMMENT KARO!" bg="#FFE44D" size={80} />
-    <Chip at={F.answer} until={CUTS.follow - 1} x={520} y={380} text="ANSWER NEXT REEL" bg="#E74C3C" color="#fff" size={74} rotate={-4} slam />
-    <Chip at={CUTS.follow} until={DURATION + 10} x={520} y={330} text="ROZ NAYI PAHELI!" bg="#FFE44D" size={72} />
-    <Chip at={F.handle} until={DURATION + 10} x={520} y={560} text={HANDLE} bg="#fff" size={64} rotate={2} />
+    <Chip at={F.apnaJawab} until={CUTS.answer - 1} x={520} y={260} text="COMMENT KARO!" bg="#FFE44D" size={80} />
+    <Chip at={F.answer} until={CUTS.follow - 1} x={520} y={300} text="ANSWER NEXT REEL" bg="#E74C3C" color="#fff" size={74} rotate={-4} slam />
+    <Chip at={CUTS.follow} until={DURATION + 10} x={520} y={230} text="ROZ NAYI PAHELI!" bg="#FFE44D" size={72} />
+    <Chip at={F.handle} until={DURATION + 10} x={520} y={380} text={HANDLE} bg="#fff" size={60} rotate={2} />
     <FollowButton />
     <Sounds />
   </AbsoluteFill>
