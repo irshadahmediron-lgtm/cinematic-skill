@@ -91,3 +91,10 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   User then asked for the classic cartoon colours (blue-grey cat with white muzzle/chest, brown mouse, no scarf),
   for private use, not for posting. Shapes are still our own designs.
   Status (2026-11-28): FINAL sent: `out/sheru_final.mp4` (not in git), 72.5 s, finished with tools/finish.
+- Storybook engine (2026-11-29): `src/storybook/*`, `tools/storybook/*`, guide in `STORYBOOK.md`. Asset-driven
+  (layered painted PNG parts + background layers). User asked for Devanagari subtitles for these storybook videos,
+  which overrides the "never Devanagari" rule in CLAUDE.md for this format only. No image generation in this studio:
+  real videos need AI/hand-painted assets (prompts in STORYBOOK.md). Pipeline test `StorybookDemo` rendered and
+  verified: 22.7 s, 1080x1920, 30 fps, AAC 48 kHz; speech ~-18 dB vs gaps ~-29 dB (music ducks); lip-sync alternates
+  open/wide on speech; -15.0 LUFS after finish (dynamic loudnorm lands ~1 LU low). Render time ~10+ min for 23 s
+  (water displacement filter + big PNG layers).
