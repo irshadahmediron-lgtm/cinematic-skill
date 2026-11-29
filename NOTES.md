@@ -111,3 +111,6 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   Status (2026-11-29): FINAL sent: `out/nakli_note_final.mp4` (not in git), 37.1 s, -14.0 LUFS, true peak -2.2.
   Watermark POS=bc (new in tools/finish: bottom centre over the road; bl/br sat on customers' faces). Follow button moved
   onto the counter front so it does not cover Gopal. Caption + pinned comment in `post.md`. Part 2 reveals B) Rs 200.
+- `TeenDarwaze`: 3-doors riddle (idea from a Riddle Lantern reel). User asked for Bheem + Daku Mangal Singh and NO Gopal
+  chacha. Our doors: boiling oil, 100 rifle dacoits, a cheetah starved 5 years -> answer **3**. Script in
+  `src/videos/TeenDarwaze/script.md`. Status: waiting for voice.
