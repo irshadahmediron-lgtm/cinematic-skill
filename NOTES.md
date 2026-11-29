@@ -118,4 +118,5 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   New Person kinds "bheem" (yellow kurta, spiky hair) and "daku" (black turban with red band, curled moustache, scar,
   bandolier, red sash), item "rifle". Fort courtyard + 3 arched doors (Door opens with two leaves), dangers inside
   (oil well, dacoit silhouettes, cheetah + flipping "5 SAAL" calendar), real 30 s countdown clock at the top.
-  Status (2026-11-29): Stage 1 done, sheet + draft sent; waiting for fixes or "go to final".
+  Status (2026-11-29): FINAL sent: `out/teen_darwaze_final.mp4` (not in git), 38.6 s, -14.0 LUFS, true peak -1.5,
+  watermark POS=bc. Caption + pinned comment in `post.md`. Part 2 reveals door 3.
