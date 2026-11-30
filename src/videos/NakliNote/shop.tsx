@@ -104,7 +104,7 @@ const CounterTop: React.FC<{ y: number; frame: number; paan?: boolean }> = ({ y,
   </g>
 );
 
-export type ShopKind = "chai" | "paan";
+export type ShopKind = "chai" | "paan" | "dhaba";
 
 /** Front view of a street stall. `keeper` is drawn behind the counter, `customers` in front of it. */
 export const Stall: React.FC<{
@@ -115,7 +115,8 @@ export const Stall: React.FC<{
   customers?: React.ReactNode;
 }> = ({ kind = "chai", frame, evening, keeper, customers }) => {
   const paan = kind === "paan";
-  const awn = paan ? ["#1E8449", "#ffffff"] : ["#C0392B", "#ffffff"];
+  const dhaba = kind === "dhaba";
+  const awn = paan ? ["#1E8449", "#ffffff"] : dhaba ? ["#E67E22", "#F7DC6F"] : ["#C0392B", "#ffffff"];
   const counterTop = 1330;
   return (
     <AbsoluteFill>
@@ -129,13 +130,13 @@ export const Stall: React.FC<{
         <rect x={70} y={520} width={940} height={1060} fill="#A0522D" stroke={OUT} strokeWidth={8} />
         <rect x={100} y={720} width={880} height={620} fill={paan ? "#6d8f4e" : "#c98a55"} />
         {/* sign board */}
-        <rect x={110} y={520} width={860} height={110} rx={12} fill={paan ? "#1E8449" : "#C0392B"} stroke={OUT} strokeWidth={8} />
+        <rect x={110} y={520} width={860} height={110} rx={12} fill={paan ? "#1E8449" : dhaba ? "#7B241C" : "#C0392B"} stroke={OUT} strokeWidth={8} />
         <rect x={124} y={532} width={832} height={86} rx={8} fill="none" stroke="#F7C531" strokeWidth={4} />
         <text x={540} y={592} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={800} fontSize={58} fill="#FFE44D" stroke={OUT} strokeWidth={6} paintOrder="stroke">
-          {paan ? "PAPPU PAAN BHANDAR" : "GOPAL CHAI CORNER"}
+          {paan ? "PAPPU PAAN BHANDAR" : dhaba ? "HIGHWAY KING DHABA" : "GOPAL CHAI CORNER"}
         </text>
         <text x={540} y={620} textAnchor="middle" fontFamily={FONT_FAMILY} fontWeight={700} fontSize={22} fill="#fff">
-          {paan ? "MEETHA PAAN • SAADA PAAN • SAUNF" : "CHAI • SAMOSA • PAKODA"}
+          {paan ? "MEETHA PAAN • SAADA PAAN • SAUNF" : dhaba ? "DAL • ROTI • PANEER • LASSI" : "CHAI • SAMOSA • PAKODA"}
         </text>
         {/* striped scalloped awning */}
         {Array.from({ length: 12 }).map((_, i) => (

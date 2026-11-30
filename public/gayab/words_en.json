@@ -1,0 +1,884 @@
+{
+ "source": "whisper",
+ "audio": "public/gayab/voice.wav",
+ "duration": 42.727,
+ "words": [
+  {
+   "word": "3",
+   "start": 0.0,
+   "end": 0.26,
+   "line": 0
+  },
+  {
+   "word": "friends,",
+   "start": 0.26,
+   "end": 0.7,
+   "line": 0
+  },
+  {
+   "word": "300",
+   "start": 0.9,
+   "end": 1.24,
+   "line": 0
+  },
+  {
+   "word": "rupees",
+   "start": 1.24,
+   "end": 1.58,
+   "line": 0
+  },
+  {
+   "word": "and",
+   "start": 1.58,
+   "end": 2.06,
+   "line": 0
+  },
+  {
+   "word": "10",
+   "start": 2.06,
+   "end": 2.36,
+   "line": 0
+  },
+  {
+   "word": "rupees",
+   "start": 2.36,
+   "end": 2.62,
+   "line": 0
+  },
+  {
+   "word": "are",
+   "start": 2.62,
+   "end": 2.86,
+   "line": 0
+  },
+  {
+   "word": "gone.",
+   "start": 2.86,
+   "end": 2.94,
+   "line": 0
+  },
+  {
+   "word": "Where",
+   "start": 3.24,
+   "end": 3.46,
+   "line": 1
+  },
+  {
+   "word": "did",
+   "start": 3.46,
+   "end": 3.46,
+   "line": 1
+  },
+  {
+   "word": "you",
+   "start": 3.46,
+   "end": 3.64,
+   "line": 1
+  },
+  {
+   "word": "go?",
+   "start": 3.64,
+   "end": 3.64,
+   "line": 1
+  },
+  {
+   "word": "Raju,",
+   "start": 4.18,
+   "end": 4.7,
+   "line": 2
+  },
+  {
+   "word": "Monu",
+   "start": 4.82,
+   "end": 5.12,
+   "line": 2
+  },
+  {
+   "word": "and",
+   "start": 5.12,
+   "end": 5.26,
+   "line": 2
+  },
+  {
+   "word": "Sonu",
+   "start": 5.26,
+   "end": 5.66,
+   "line": 2
+  },
+  {
+   "word": "ate",
+   "start": 5.66,
+   "end": 5.82,
+   "line": 2
+  },
+  {
+   "word": "on",
+   "start": 5.82,
+   "end": 5.9,
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 5.9,
+   "end": 6.08,
+   "line": 2
+  },
+  {
+   "word": "bed.",
+   "start": 6.08,
+   "end": 6.1,
+   "line": 2
+  },
+  {
+   "word": "Bill",
+   "start": 6.9,
+   "end": 7.18,
+   "line": 3
+  },
+  {
+   "word": "came",
+   "start": 7.18,
+   "end": 7.32,
+   "line": 3
+  },
+  {
+   "word": "for",
+   "start": 7.32,
+   "end": 7.5,
+   "line": 3
+  },
+  {
+   "word": "300",
+   "start": 7.5,
+   "end": 7.74,
+   "line": 3
+  },
+  {
+   "word": "rupees.",
+   "start": 7.74,
+   "end": 8.1,
+   "line": 3
+  },
+  {
+   "word": "3",
+   "start": 8.2,
+   "end": 8.36,
+   "line": 4
+  },
+  {
+   "word": "of",
+   "start": 8.36,
+   "end": 8.54,
+   "line": 4
+  },
+  {
+   "word": "them",
+   "start": 8.54,
+   "end": 8.54,
+   "line": 4
+  },
+  {
+   "word": "gave",
+   "start": 8.54,
+   "end": 8.6,
+   "line": 4
+  },
+  {
+   "word": "100",
+   "start": 8.6,
+   "end": 8.88,
+   "line": 4
+  },
+  {
+   "word": "rupees.",
+   "start": 8.88,
+   "end": 9.2,
+   "line": 4
+  },
+  {
+   "word": "The",
+   "start": 9.56,
+   "end": 9.82,
+   "line": 5
+  },
+  {
+   "word": "owner",
+   "start": 9.82,
+   "end": 9.82,
+   "line": 5
+  },
+  {
+   "word": "said,",
+   "start": 9.82,
+   "end": 9.96,
+   "line": 5
+  },
+  {
+   "word": "Today",
+   "start": 10.32,
+   "end": 10.6,
+   "line": 6
+  },
+  {
+   "word": "is",
+   "start": 10.6,
+   "end": 10.72,
+   "line": 6
+  },
+  {
+   "word": "a",
+   "start": 10.72,
+   "end": 10.74,
+   "line": 6
+  },
+  {
+   "word": "discount.",
+   "start": 10.74,
+   "end": 10.94,
+   "line": 6
+  },
+  {
+   "word": "Bill",
+   "start": 11.48,
+   "end": 11.66,
+   "line": 7
+  },
+  {
+   "word": "is",
+   "start": 11.66,
+   "end": 11.74,
+   "line": 7
+  },
+  {
+   "word": "only",
+   "start": 11.74,
+   "end": 11.86,
+   "line": 7
+  },
+  {
+   "word": "250",
+   "start": 11.86,
+   "end": 12.12,
+   "line": 7
+  },
+  {
+   "word": "rupees.",
+   "start": 12.12,
+   "end": 12.44,
+   "line": 7
+  },
+  {
+   "word": "And",
+   "start": 12.5,
+   "end": 12.6,
+   "line": 8
+  },
+  {
+   "word": "Chotu",
+   "start": 12.6,
+   "end": 13.0,
+   "line": 8
+  },
+  {
+   "word": "sent",
+   "start": 13.0,
+   "end": 13.14,
+   "line": 8
+  },
+  {
+   "word": "50",
+   "start": 13.14,
+   "end": 13.64,
+   "line": 8
+  },
+  {
+   "word": "rupees",
+   "start": 13.64,
+   "end": 14.08,
+   "line": 8
+  },
+  {
+   "word": "back.",
+   "start": 14.08,
+   "end": 14.32,
+   "line": 8
+  },
+  {
+   "word": "Chotu",
+   "start": 15.06,
+   "end": 15.58,
+   "line": 9
+  },
+  {
+   "word": "kept",
+   "start": 15.58,
+   "end": 15.72,
+   "line": 9
+  },
+  {
+   "word": "20",
+   "start": 15.72,
+   "end": 16.88,
+   "line": 9
+  },
+  {
+   "word": "rupees",
+   "start": 16.88,
+   "end": 17.22,
+   "line": 9
+  },
+  {
+   "word": "in",
+   "start": 17.22,
+   "end": 17.38,
+   "line": 9
+  },
+  {
+   "word": "his",
+   "start": 17.38,
+   "end": 17.4,
+   "line": 9
+  },
+  {
+   "word": "pocket",
+   "start": 17.4,
+   "end": 17.78,
+   "line": 9
+  },
+  {
+   "word": "quietly.",
+   "start": 17.78,
+   "end": 17.78,
+   "line": 9
+  },
+  {
+   "word": "And",
+   "start": 17.8,
+   "end": 18.32,
+   "line": 10
+  },
+  {
+   "word": "returned",
+   "start": 18.32,
+   "end": 18.76,
+   "line": 10
+  },
+  {
+   "word": "10",
+   "start": 18.76,
+   "end": 19.5,
+   "line": 10
+  },
+  {
+   "word": "rupees",
+   "start": 19.5,
+   "end": 19.88,
+   "line": 10
+  },
+  {
+   "word": "to",
+   "start": 19.88,
+   "end": 19.88,
+   "line": 10
+  },
+  {
+   "word": "every",
+   "start": 19.88,
+   "end": 19.88,
+   "line": 10
+  },
+  {
+   "word": "friend.",
+   "start": 19.88,
+   "end": 19.88,
+   "line": 10
+  },
+  {
+   "word": "Now",
+   "start": 20.52,
+   "end": 20.74,
+   "line": 11
+  },
+  {
+   "word": "think.",
+   "start": 20.74,
+   "end": 20.9,
+   "line": 11
+  },
+  {
+   "word": "Every",
+   "start": 21.2,
+   "end": 21.38,
+   "line": 12
+  },
+  {
+   "word": "friend",
+   "start": 21.38,
+   "end": 21.64,
+   "line": 12
+  },
+  {
+   "word": "gave",
+   "start": 21.64,
+   "end": 21.9,
+   "line": 12
+  },
+  {
+   "word": "90,",
+   "start": 21.9,
+   "end": 22.34,
+   "line": 12
+  },
+  {
+   "word": "90,",
+   "start": 22.56,
+   "end": 22.72,
+   "line": 12
+  },
+  {
+   "word": "3",
+   "start": 22.9,
+   "end": 23.14,
+   "line": 12
+  },
+  {
+   "word": "times.",
+   "start": 23.14,
+   "end": 23.42,
+   "line": 12
+  },
+  {
+   "word": "270.",
+   "start": 23.74,
+   "end": 24.06,
+   "line": 13
+  },
+  {
+   "word": "Chotu",
+   "start": 24.66,
+   "end": 25.04,
+   "line": 14
+  },
+  {
+   "word": "has",
+   "start": 25.04,
+   "end": 25.24,
+   "line": 14
+  },
+  {
+   "word": "20.",
+   "start": 25.24,
+   "end": 25.66,
+   "line": 14
+  },
+  {
+   "word": "Total?",
+   "start": 25.96,
+   "end": 26.26,
+   "line": 15
+  },
+  {
+   "word": "290.",
+   "start": 26.52,
+   "end": 26.92,
+   "line": 16
+  },
+  {
+   "word": "Where",
+   "start": 27.3,
+   "end": 27.44,
+   "line": 17
+  },
+  {
+   "word": "did",
+   "start": 27.44,
+   "end": 27.44,
+   "line": 17
+  },
+  {
+   "word": "the",
+   "start": 27.44,
+   "end": 27.56,
+   "line": 17
+  },
+  {
+   "word": "remaining",
+   "start": 27.56,
+   "end": 27.78,
+   "line": 17
+  },
+  {
+   "word": "10",
+   "start": 27.78,
+   "end": 28.12,
+   "line": 17
+  },
+  {
+   "word": "rupees",
+   "start": 28.12,
+   "end": 28.4,
+   "line": 17
+  },
+  {
+   "word": "go?",
+   "start": 28.4,
+   "end": 28.9,
+   "line": 17
+  },
+  {
+   "word": "A.",
+   "start": 28.9,
+   "end": 29.4,
+   "line": 18
+  },
+  {
+   "word": "In",
+   "start": 29.74,
+   "end": 29.86,
+   "line": 18
+  },
+  {
+   "word": "Chotu's",
+   "start": 29.86,
+   "end": 30.24,
+   "line": 18
+  },
+  {
+   "word": "other",
+   "start": 30.24,
+   "end": 30.48,
+   "line": 18
+  },
+  {
+   "word": "pocket.",
+   "start": 30.48,
+   "end": 30.84,
+   "line": 18
+  },
+  {
+   "word": "B.",
+   "start": 31.18,
+   "end": 31.42,
+   "line": 19
+  },
+  {
+   "word": "In",
+   "start": 31.74,
+   "end": 31.74,
+   "line": 19
+  },
+  {
+   "word": "the",
+   "start": 31.74,
+   "end": 31.9,
+   "line": 19
+  },
+  {
+   "word": "owner's",
+   "start": 31.9,
+   "end": 32.24,
+   "line": 19
+  },
+  {
+   "word": "throat.",
+   "start": 32.24,
+   "end": 32.52,
+   "line": 19
+  },
+  {
+   "word": "C.",
+   "start": 32.88,
+   "end": 33.16,
+   "line": 20
+  },
+  {
+   "word": "No",
+   "start": 33.54,
+   "end": 33.54,
+   "line": 20
+  },
+  {
+   "word": "one",
+   "start": 33.54,
+   "end": 33.72,
+   "line": 20
+  },
+  {
+   "word": "disappeared.",
+   "start": 33.72,
+   "end": 33.9,
+   "line": 20
+  },
+  {
+   "word": "D.",
+   "start": 34.52,
+   "end": 34.78,
+   "line": 21
+  },
+  {
+   "word": "Friends",
+   "start": 35.06,
+   "end": 35.32,
+   "line": 21
+  },
+  {
+   "word": "have",
+   "start": 35.32,
+   "end": 35.58,
+   "line": 21
+  },
+  {
+   "word": "counted",
+   "start": 35.58,
+   "end": 35.66,
+   "line": 21
+  },
+  {
+   "word": "wrong.",
+   "start": 35.66,
+   "end": 35.82,
+   "line": 21
+  },
+  {
+   "word": "Write",
+   "start": 36.2,
+   "end": 36.34,
+   "line": 22
+  },
+  {
+   "word": "your",
+   "start": 36.34,
+   "end": 36.42,
+   "line": 22
+  },
+  {
+   "word": "answer",
+   "start": 36.42,
+   "end": 36.72,
+   "line": 22
+  },
+  {
+   "word": "in",
+   "start": 36.72,
+   "end": 36.96,
+   "line": 22
+  },
+  {
+   "word": "the",
+   "start": 36.96,
+   "end": 37.02,
+   "line": 22
+  },
+  {
+   "word": "comments.",
+   "start": 37.02,
+   "end": 37.26,
+   "line": 22
+  },
+  {
+   "word": "Answer",
+   "start": 37.78,
+   "end": 38.16,
+   "line": 23
+  },
+  {
+   "word": "in",
+   "start": 38.16,
+   "end": 38.56,
+   "line": 23
+  },
+  {
+   "word": "the",
+   "start": 38.56,
+   "end": 38.68,
+   "line": 23
+  },
+  {
+   "word": "next",
+   "start": 38.68,
+   "end": 38.8,
+   "line": 23
+  },
+  {
+   "word": "reel.",
+   "start": 38.8,
+   "end": 39.08,
+   "line": 23
+  },
+  {
+   "word": "For",
+   "start": 39.34,
+   "end": 39.4,
+   "line": 24
+  },
+  {
+   "word": "more",
+   "start": 39.4,
+   "end": 39.72,
+   "line": 24
+  },
+  {
+   "word": "such",
+   "start": 39.72,
+   "end": 39.72,
+   "line": 24
+  },
+  {
+   "word": "stories,",
+   "start": 39.72,
+   "end": 40.16,
+   "line": 24
+  },
+  {
+   "word": "follow",
+   "start": 40.62,
+   "end": 40.92,
+   "line": 24
+  },
+  {
+   "word": "us",
+   "start": 40.92,
+   "end": 41.24,
+   "line": 24
+  },
+  {
+   "word": "at",
+   "start": 41.24,
+   "end": 41.58,
+   "line": 24
+  },
+  {
+   "word": "MysteryTunes.",
+   "start": 41.58,
+   "end": 42.44,
+   "line": 24
+  }
+ ],
+ "lines": [
+  {
+   "text": "3 friends, 300 rupees and 10 rupees are gone.",
+   "start": 0.0,
+   "end": 2.94
+  },
+  {
+   "text": "Where did you go?",
+   "start": 3.24,
+   "end": 3.64
+  },
+  {
+   "text": "Raju, Monu and Sonu ate on the bed.",
+   "start": 4.18,
+   "end": 6.1
+  },
+  {
+   "text": "Bill came for 300 rupees.",
+   "start": 6.9,
+   "end": 8.1
+  },
+  {
+   "text": "3 of them gave 100 rupees.",
+   "start": 8.2,
+   "end": 9.2
+  },
+  {
+   "text": "The owner said,",
+   "start": 9.56,
+   "end": 9.96
+  },
+  {
+   "text": "Today is a discount.",
+   "start": 10.32,
+   "end": 10.94
+  },
+  {
+   "text": "Bill is only 250 rupees.",
+   "start": 11.48,
+   "end": 12.44
+  },
+  {
+   "text": "And Chotu sent 50 rupees back.",
+   "start": 12.5,
+   "end": 14.32
+  },
+  {
+   "text": "Chotu kept 20 rupees in his pocket quietly.",
+   "start": 15.06,
+   "end": 17.78
+  },
+  {
+   "text": "And returned 10 rupees to every friend.",
+   "start": 17.8,
+   "end": 19.88
+  },
+  {
+   "text": "Now think.",
+   "start": 20.52,
+   "end": 20.9
+  },
+  {
+   "text": "Every friend gave 90, 90, 3 times.",
+   "start": 21.2,
+   "end": 23.42
+  },
+  {
+   "text": "270.",
+   "start": 23.74,
+   "end": 24.06
+  },
+  {
+   "text": "Chotu has 20.",
+   "start": 24.66,
+   "end": 25.66
+  },
+  {
+   "text": "Total?",
+   "start": 25.96,
+   "end": 26.26
+  },
+  {
+   "text": "290.",
+   "start": 26.52,
+   "end": 26.92
+  },
+  {
+   "text": "Where did the remaining 10 rupees go?",
+   "start": 27.3,
+   "end": 28.9
+  },
+  {
+   "text": "A. In Chotu's other pocket.",
+   "start": 28.9,
+   "end": 30.84
+  },
+  {
+   "text": "B. In the owner's throat.",
+   "start": 31.18,
+   "end": 32.52
+  },
+  {
+   "text": "C. No one disappeared.",
+   "start": 32.88,
+   "end": 33.9
+  },
+  {
+   "text": "D. Friends have counted wrong.",
+   "start": 34.52,
+   "end": 35.82
+  },
+  {
+   "text": "Write your answer in the comments.",
+   "start": 36.2,
+   "end": 37.26
+  },
+  {
+   "text": "Answer in the next reel.",
+   "start": 37.78,
+   "end": 39.08
+  },
+  {
+   "text": "For more such stories, follow us at MysteryTunes.",
+   "start": 39.34,
+   "end": 42.44
+  }
+ ]
+}

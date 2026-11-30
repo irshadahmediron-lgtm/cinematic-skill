@@ -11,6 +11,8 @@ import { SheruChintu } from "./videos/SheruChintu/SheruChintu";
 import { StorybookDemo } from "./videos/StorybookDemo/StorybookDemo";
 import { NakliNote } from "./videos/NakliNote/NakliNote";
 import { TeenDarwaze } from "./videos/TeenDarwaze/TeenDarwaze";
+import { GayabDus } from "./videos/GayabDus/GayabDus";
+import { DURATION as GAYAB_DURATION } from "./videos/GayabDus/timing";
 import { DURATION as DARWAZE_DURATION } from "./videos/TeenDarwaze/timing";
 import { DURATION as NAKLI_DURATION } from "./videos/NakliNote/timing";
 import { DEMO_STORY } from "./videos/StorybookDemo/story";
@@ -32,6 +34,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="StorybookDemo" component={StorybookDemo} durationInFrames={Math.round(DEMO_STORY.duration * 30)} fps={30} width={1080} height={1920} />
       <Composition id="NakliNote" component={NakliNote} durationInFrames={NAKLI_DURATION} fps={30} width={1080} height={1920} />
       <Composition id="TeenDarwaze" component={TeenDarwaze} durationInFrames={DARWAZE_DURATION} fps={30} width={1080} height={1920} />
+      <Composition id="GayabDus" component={GayabDus} durationInFrames={GAYAB_DURATION} fps={30} width={1080} height={1920} />
     </>
   );
 };

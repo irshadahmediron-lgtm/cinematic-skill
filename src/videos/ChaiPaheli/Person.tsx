@@ -53,7 +53,7 @@ export const usePose = (keys: Key[], blend = 7): { pose: Pose; face: Face } => {
   return { pose, face };
 };
 
-type Kind = "oldGopal" | "kidGopal" | "kidChintu" | "silhouette" | "stranger" | "pappu" | "bheem" | "daku";
+type Kind = "oldGopal" | "kidGopal" | "kidChintu" | "silhouette" | "stranger" | "pappu" | "bheem" | "daku" | "monu" | "sonu";
 
 const LOOK: Record<Kind, {
   headR: number; torsoW: number; torsoH: number; legH: number; arm: number; skin: string; top: string; bottom: string; hair: string;
@@ -64,6 +64,8 @@ const LOOK: Record<Kind, {
   silhouette: { headR: 94, torsoW: 118, torsoH: 118, legH: 84, arm: 62, skin: "#140a22", top: "#140a22", bottom: "#140a22", hair: "#140a22" },
   stranger: { headR: 100, torsoW: 160, torsoH: 205, legH: 140, arm: 86, skin: "#C68E63", top: "#3D3D4F", bottom: "#2C2C38", hair: "#1a1a1a" },
   bheem: { headR: 106, torsoW: 150, torsoH: 190, legH: 136, arm: 84, skin: "#C98B5E", top: "#F5C518", bottom: "#F4EBD6", hair: "#1a120c" },
+  monu: { headR: 104, torsoW: 158, torsoH: 190, legH: 136, arm: 84, skin: "#D9A273", top: "#3498DB", bottom: "#2C3E50", hair: "#2a1a10" },
+  sonu: { headR: 102, torsoW: 150, torsoH: 196, legH: 138, arm: 84, skin: "#B9804F", top: "#E74C3C", bottom: "#34495E", hair: "#140c08" },
   daku: { headR: 116, torsoW: 210, torsoH: 215, legH: 140, arm: 96, skin: "#A8714A", top: "#2E2A3A", bottom: "#F4EBD6", hair: "#1a120c" },
   pappu: { headR: 110, torsoW: 196, torsoH: 188, legH: 118, arm: 84, skin: "#D9A273", top: "#27AE60", bottom: "#F4EBD6", hair: "#1a120c" },
 };
