@@ -125,4 +125,5 @@ Remotion 4.0.547 (blank, TypeScript) at the repo root. Videos live in `src/video
   Voice `voice/gayab_dus.mp3` (Viraj) -> `public/gayab/voice.wav` (42.73 s); times from the English Whisper pass (Hindi
   garbled). New Person kinds "monu" (blue) and "sonu" (red); friends = bheem/monu/sonu, owner = pappu kind, Chhotu =
   kidChintu. Stall kind "dhaba" (HIGHWAY KING DHABA). Bill slip with 300 -> 250 stamp, notes/coins, chalkboard maths.
-  Status (2026-11-30): Stage 1 done, sheet + draft sent; waiting for fixes or "go to final".
+  Status (2026-11-30): FINAL sent: `out/gayab_dus_final.mp4` (not in git), 44.7 s, -14.2 LUFS, true peak -2.3,
+  watermark POS=bc. Caption + pinned comment in `post.md`. Part 2 reveals C.
